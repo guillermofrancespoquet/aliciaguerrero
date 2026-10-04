@@ -147,6 +147,11 @@
   .pn-receta-tip { font-size: 12px; color: #888; border-left: 2px solid #ddd; padding-left: 8px; margin-top: 0.75rem; line-height: 1.5; }
 
   /* ── SECCIÓN PERSONALIZADA · FIN DE SEMANA DE PARTIDOS ── */
+  .pp-sec > summary { list-style: none; cursor: pointer; user-select: none; }
+  .pp-sec > summary::-webkit-details-marker { display: none; }
+  .pp-sec > summary::before { content: "▸"; display: inline-block; margin-right: 8px; font-size: 12px; color: #aaa; transition: transform 0.2s; }
+  .pp-sec[open] > summary::before { transform: rotate(90deg); }
+  .pp-sec > summary:hover { color: #0d3d4f; }
   .pp-grid { display: grid; gap: 10px; }
   .pp-card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; }
   .pp-card-title { font-size: 13px; font-weight: 600; color: #111; margin-bottom: 0.6rem; }
@@ -378,7 +383,6 @@
     </table>
   </div>
   <div style="margin-top:0.75rem;font-size:11px;color:#aaa;line-height:1.6;">~2.000–2.100 kcal días con actividad · ~1.800–1.900 kcal días descanso · ~95–100 g proteína/día · FA temporada 1,55 · Objetivo IMC &lt; 25</div>
-  <div style="margin-top:0.35rem;font-size:11px;color:#185FA5;line-height:1.6;">📌 Fin de semana 03–04/10 (partidos sáb 15:00 h y dom 8:00 h): sábado y domingo siguen el planning especial de la sección «Fin de semana de partidos».</div>
   <div class="pn-legend" style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid #e5e5e5;">
     <span style="font-size:12px;color:#aaa;margin-right:4px;">Leyenda:</span>
     <span class="pn-legend-item"><span class="pn-badge badge-d">D</span> Desayuno</span>
@@ -431,250 +435,52 @@
 
 <!-- SECCIÓN PERSONALIZADA · FIN DE SEMANA DE PARTIDOS -->
 <div style="margin-top:2.5rem;" id="seccion-partidos">
-  <div class="section-label">Fin de semana de partidos · Sáb 03/10 y Dom 04/10</div>
+  <details class="pp-sec">
+    <summary class="section-label">Fin de semana de partidos</summary>
 
-  <div class="pp-grid">
+    <div class="pp-grid">
 
-    <!-- Calendario -->
-    <div class="pp-card">
-      <div class="pp-card-title">📅 Calendario de partidos</div>
-      <div style="display:grid;gap:6px;">
-        <div class="pp-status next">
-          <div class="pp-status-ico">🔵</div>
-          <div>
-            <div class="pp-status-name">Sábado 03/10 · 15:00 h · Torrent Cadete A</div>
-            <div class="pp-status-sub">Próximo · pauta desde las 11:00 (4 h antes) hasta la cena</div>
-          </div>
-        </div>
-        <div class="pp-status pend">
-          <div class="pp-status-ico">⬜</div>
-          <div>
-            <div class="pp-status-name" style="color:#555;">Domingo 04/10 · 08:00 h · Juvenil</div>
-            <div class="pp-status-sub">Pendiente · pauta desde las 6:00 (2 h antes) hasta la comida posterior</div>
+      <!-- Calendario -->
+      <div class="pp-card">
+        <div class="pp-card-title">📅 Calendario de partidos</div>
+        <div style="display:grid;gap:6px;">
+          <div class="pp-status pend">
+            <div class="pp-status-ico">⬜</div>
+            <div>
+              <div class="pp-status-name" style="color:#555;">Próximo partido · pendiente de confirmar</div>
+              <div class="pp-status-sub">Se añadirá aquí en cuanto haya fecha y hora.</div>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Estrategia -->
+      <div class="pp-card">
+        <div class="pp-card-title" style="color:#185FA5;">📈 Estrategia: llenar el depósito y recuperar rápido</div>
+        <p class="pp-text">El objetivo es que llegues con el glucógeno lleno y te recuperes bien. Las cantidades sustituyen al menú habitual de los días de partido.</p>
+        <div class="pp-tiles">
+          <div class="pn-metric"><div class="pn-metric-lbl">HC · 4 h antes</div><div class="pn-metric-val">≈ 90 g</div><div class="pn-metric-sub">1,5 g/kg · comida principal</div></div>
+          <div class="pn-metric"><div class="pn-metric-lbl">HC · 1–2 h antes</div><div class="pn-metric-val">≈ 45 g</div><div class="pn-metric-sub">0,75 g/kg · snack ligero</div></div>
+          <div class="pn-metric"><div class="pn-metric-lbl">HC · recuperación</div><div class="pn-metric-val">≈ 57 g</div><div class="pn-metric-sub">≈ 1 g/kg · en &lt; 45 min</div></div>
+          <div class="pn-metric"><div class="pn-metric-lbl">Proteína · recuperación</div><div class="pn-metric-val">≈ 20 g</div><div class="pn-metric-sub">0,3 g/kg · con los HC</div></div>
+        </div>
+      </div>
+
+      <!-- Reglas rápidas -->
+      <div class="pp-card">
+        <div class="pp-card-title">📋 Reglas rápidas de los días de partido</div>
+        <ul class="pp-list">
+          <li><strong>Nada nuevo</strong> en estas 24 h: ni alimentos que no conozcas ni suplementos.</li>
+          <li><strong>Las 2 h previas a cada partido:</strong> poca grasa y poca fibra — sin frutos secos, aguacate, crema de cacahuete, legumbres ni verdura cruda.</li>
+          <li><strong>Si no te entra nada sólido,</strong> mejor líquido (batido, zumo, isotónica) que nada.</li>
+          <li><strong>Después de cada partido,</strong> repón 500–750 ml de líquido en las 2 h siguientes.</li>
+          <li><strong>Días de partido sin déficit:</strong> si tienes hambre, se come. El plan de pérdida de grasa continúa al día siguiente.</li>
+          <li><strong>Creatina:</strong> 5 g con el batido de recuperación, nunca justo antes de jugar.</li>
+        </ul>
+      </div>
+
     </div>
-
-    <!-- Estrategia -->
-    <div class="pp-card">
-      <div class="pp-card-title" style="color:#185FA5;">📈 Estrategia: llenar el depósito y recuperar rápido</div>
-      <p class="pp-text">Dos partidos en menos de 17 horas. El objetivo es que llegues con el glucógeno lleno y te recuperes bien entre un partido y el siguiente. Las cantidades sustituyen al menú habitual de sábado y domingo.</p>
-      <div class="pp-tiles">
-        <div class="pn-metric"><div class="pn-metric-lbl">HC · 4 h antes</div><div class="pn-metric-val">≈ 90 g</div><div class="pn-metric-sub">1,5 g/kg · comida principal</div></div>
-        <div class="pn-metric"><div class="pn-metric-lbl">HC · 1–2 h antes</div><div class="pn-metric-val">≈ 45 g</div><div class="pn-metric-sub">0,75 g/kg · snack ligero</div></div>
-        <div class="pn-metric"><div class="pn-metric-lbl">HC · recuperación</div><div class="pn-metric-val">≈ 57 g</div><div class="pn-metric-sub">≈ 1 g/kg · en &lt; 45 min</div></div>
-        <div class="pn-metric"><div class="pn-metric-lbl">Proteína · recuperación</div><div class="pn-metric-val">≈ 20 g</div><div class="pn-metric-sub">0,3 g/kg · con los HC</div></div>
-      </div>
-    </div>
-
-    <!-- SÁBADO -->
-    <details class="pp-card pp-day" open>
-      <summary class="pp-day-head">
-        <span class="pp-day-title">Sábado 03/10 · Torrent Cadete A · 15:00 h</span>
-        <span class="pp-chip">≈ 340 g HC</span>
-      </summary>
-
-      <div class="pp-row">
-        <div class="pp-time">08:30<small>T − 6,5 h</small></div>
-        <div>
-          <div class="pp-title">🥣 Desayuno de siempre <span class="pp-hc">HC ≈ 50 g</span></div>
-          <div class="pn-ing-list"><span class="pn-ing">Smoothie bowl de avena con frutos rojos (del plan)</span></div>
-          <div class="pn-note">Si por la mañana no te entra nada, puedes saltártelo — pero entonces no te saltes nada del bloque de las 11:00 y suma un vaso de zumo de naranja natural.</div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">11:00<small>4 h antes</small></div>
-        <div>
-          <div class="pp-title">🍝 Comida pre-partido · Pasta con tomate y tofu <span class="pp-hc">HC ≈ 90 g</span><span class="pp-pr">Prot ≈ 30 g</span></div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">80 g pasta integral en crudo (≈ 230 g cocida)</span>
-            <span class="pn-ing">Salsa de tomate casera (3–4 cdas)</span>
-            <span class="pn-ing">1 cdita AOVE</span>
-            <span class="pn-ing">1 plátano maduro de postre</span>
-            <span class="pn-ing-head">Proteína</span>
-            <span class="pn-ing">150 g tofu firme fresco (refrigerado, no de bote) salteado con ajo</span>
-            <span class="pn-ing">Opción animal: 150 g pechuga de pollo a la plancha</span>
-          </div>
-          <div class="pn-note">Es la comida clave del día: muchos hidratos y poca grasa. Pasta cocida al dente (blanca si el estómago te va sensible). Aquí no van frutos secos, aguacate ni crema de cacahuete, y nada de verdura cruda ni legumbres: con 4 horas por delante se digiere todo, pero así evitas cualquier pesadez.</div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">13:15<small>1 h 45 antes</small></div>
-        <div>
-          <div class="pp-title">🍌 Snack pre-partido <span class="pp-hc">HC ≈ 45 g</span></div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">2 tortitas de arroz con 1 cdita de mermelada sin azúcar añadido</span>
-            <span class="pn-ing">1 plátano maduro</span>
-            <span class="pn-ing">250–350 ml de agua a sorbos</span>
-          </div>
-          <div class="pn-note">Hidratos rápidos, casi sin fibra ni grasa: digestión ligera y glucosa disponible desde el primer minuto. Nada nuevo ni «para probar» este día.</div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">14:00–15:00<small>Calentamiento</small></div>
-        <div>
-          <div class="pp-title">💧 Hidratación previa</div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">400–500 ml de agua repartidos entre las 13:30 y las 14:30</span>
-            <span class="pn-ing">150–200 ml de bebida isotónica casera en el calentamiento</span>
-          </div>
-          <div class="pn-note">La receta de la isotónica casera está en la sección «Hidratación y recuperación muscular». Orina amarillo pálido = vas bien hidratada.</div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">≈ 15:40<small>Descanso</small></div>
-        <div>
-          <div class="pp-title">⚡ Media parte (opcional) <span class="pp-hc">HC ≈ 15–20 g</span></div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">150–250 ml de bebida isotónica casera</span>
-            <span class="pn-ing">1 dátil (o 4–5 uvas)</span>
-          </div>
-          <div class="pn-note">Glucosa rápida para el segundo tiempo sin llenar el estómago. Si vas saciada, solo la isotónica.</div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">≈ 16:45<small>&lt; 45 min tras el final</small></div>
-        <div>
-          <div class="pp-title">🥤 Recuperación inmediata <span class="pp-hc">HC ≈ 57 g</span><span class="pp-pr">Prot ≈ 20 g</span></div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">250 ml bebida de soja sin azúcar</span>
-            <span class="pn-ing">1 plátano maduro</span>
-            <span class="pn-ing">40 g avena en copos finos (4 cdas)</span>
-            <span class="pn-ing">1 yogur de soja natural</span>
-            <span class="pn-ing">1 cdita cacao puro</span>
-            <span class="pn-ing">Creatina 5 g</span>
-            <span class="pn-ing-head">Si prefieres algo sólido</span>
-            <span class="pn-ing">½ bocadillo de pan integral con pavo &gt;90% + 1 plátano + 1 yogur de soja (≈ 50 g HC · ≈ 16 g prot)</span>
-          </div>
-          <div class="pn-note">Es la ventana en la que más rápido se rellena el glucógeno: hidratos para el depósito y proteína para reparar el músculo. Lo mejor es llevarlo ya preparado en una botella o tupper y tomártelo al salir del campo. La creatina, aquí y nunca justo antes de jugar.</div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">20:30–21:00<small>Cena</small></div>
-        <div>
-          <div class="pp-title">🎉 Cena libre <span class="pp-hc">HC ≈ 85 g (orientativo)</span></div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">Base de hidratos: pizza, pasta, arroz, sushi, patatas…</span>
-            <span class="pn-ing">Sin excesos de fritos ni refrescos azucarados</span>
-            <span class="pn-ing">Termina de cenar antes de las 21:30</span>
-          </div>
-          <div class="pn-note">La cena libre se mantiene — es adherencia. Pero mañana juegas a las 8:00, así que la mejor versión es la que deja los hidratos altos y el estómago ligero. Si entre el batido y la cena tienes hambre: una fruta y un yogur de soja.</div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">22:00<small>Noche</small></div>
-        <div>
-          <div class="pp-title">😴 Preparar y dormir</div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">Acuéstate entre las 22:00 y las 22:30 (8–9 h de sueño)</span>
-            <span class="pn-ing">Deja listo: tortitas, mermelada, plátano, zumo, isotónica y bolsa</span>
-          </div>
-          <div class="pn-note">Dormir bien es parte de la recuperación. Con el desayuno preparado, el domingo a las 6:00 solo tendrás que comer.</div>
-        </div>
-      </div>
-    </details>
-
-    <!-- DOMINGO -->
-    <details class="pp-card pp-day">
-      <summary class="pp-day-head">
-        <span class="pp-day-title">Domingo 04/10 · Juvenil · 08:00 h</span>
-        <span class="pp-chip">≈ 260 g HC hasta la comida</span>
-      </summary>
-
-      <div class="pp-row">
-        <div class="pp-time">06:00<small>2 h antes</small></div>
-        <div>
-          <div class="pp-title">🍌 Desayuno pre-partido <span class="pp-hc">HC ≈ 85 g</span></div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">4 tortitas de arroz</span>
-            <span class="pn-ing">2 cditas de mermelada sin azúcar añadido</span>
-            <span class="pn-ing">1 plátano maduro</span>
-            <span class="pn-ing">200 ml de zumo de naranja natural</span>
-            <span class="pn-ing-head">Si no te entra nada sólido (plan B líquido)</span>
-            <span class="pn-ing">Batido: 1 plátano + 200 ml de zumo de naranja + 1 cda de miel (≈ 55 g HC)</span>
-            <span class="pn-ing">2 tortitas con mermelada para ir picando de camino al campo</span>
-          </div>
-          <div class="pn-note">A las 6:00 el estómago va despacio: poca fibra y nada de grasa. No hay comida a las 4:00, así que este desayuno y la cena de ayer son la «carga» del partido. Si te cuesta, mejor líquido que nada.</div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">06:00–07:30<small>Hasta el campo</small></div>
-        <div>
-          <div class="pp-title">💧 Hidratación previa</div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">400–500 ml de agua a sorbos desde que te levantas</span>
-            <span class="pn-ing">150–200 ml de bebida isotónica casera en el calentamiento</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">≈ 08:40<small>Descanso</small></div>
-        <div>
-          <div class="pp-title">⚡ Media parte (opcional) <span class="pp-hc">HC ≈ 15–20 g</span></div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">150–250 ml de bebida isotónica casera</span>
-            <span class="pn-ing">1 dátil (o 4–5 uvas)</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">≈ 09:45<small>&lt; 45 min tras el final</small></div>
-        <div>
-          <div class="pp-title">🥤 Recuperación inmediata <span class="pp-hc">HC ≈ 57 g</span><span class="pp-pr">Prot ≈ 20 g</span></div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">250 ml bebida de soja sin azúcar</span>
-            <span class="pn-ing">1 plátano maduro</span>
-            <span class="pn-ing">40 g avena en copos finos (4 cdas)</span>
-            <span class="pn-ing">1 yogur de soja natural</span>
-            <span class="pn-ing">1 cdita cacao puro</span>
-            <span class="pn-ing">Creatina 5 g</span>
-            <span class="pn-ing-head">Si prefieres algo sólido</span>
-            <span class="pn-ing">½ bocadillo de pan integral con pavo &gt;90% + 1 plátano + 1 yogur de soja (≈ 50 g HC · ≈ 16 g prot)</span>
-          </div>
-          <div class="pn-note">Misma pauta que ayer: hidratos y proteína cuanto antes, con la creatina del día.</div>
-        </div>
-      </div>
-
-      <div class="pp-row">
-        <div class="pp-time">14:00–14:30<small>Comida</small></div>
-        <div>
-          <div class="pp-title">🥘 Comida de recuperación · Potaje de alubias con arroz <span class="pp-hc">HC ≈ 100 g</span><span class="pp-pr">Prot ≈ 25 g</span></div>
-          <div class="pn-ing-list">
-            <span class="pn-ing">200–250 g de alubias cocidas en el potaje del plan (puerro, zanahoria, tomate, ajo, laurel y pimentón)</span>
-            <span class="pn-ing">60 g de arroz blanco en crudo (≈ 180 g cocido)</span>
-            <span class="pn-ing">1 cda AOVE</span>
-            <span class="pn-ing">1 yogur de soja de postre</span>
-          </div>
-          <div class="pn-note">Es el potaje del plan del domingo, con arroz para sumar los hidratos que te faltan tras dos partidos en menos de 24 h. Con esta comida termina el planning especial: la merienda y la cena del domingo siguen el plan de siempre.</div>
-        </div>
-      </div>
-    </details>
-
-    <!-- Reglas rápidas -->
-    <div class="pp-card">
-      <div class="pp-card-title">📋 Reglas rápidas del fin de semana</div>
-      <ul class="pp-list">
-        <li><strong>Nada nuevo</strong> en estas 24 h: ni alimentos que no conozcas ni suplementos.</li>
-        <li><strong>Las 2 h previas a cada partido:</strong> poca grasa y poca fibra — sin frutos secos, aguacate, crema de cacahuete, legumbres ni verdura cruda.</li>
-        <li><strong>Si no te entra nada sólido,</strong> mejor líquido (batido, zumo, isotónica) que nada.</li>
-        <li><strong>Después de cada partido,</strong> repón 500–750 ml de líquido en las 2 h siguientes.</li>
-        <li><strong>Sin déficit:</strong> si tienes hambre este fin de semana, se come. El plan de pérdida de grasa continúa el lunes.</li>
-        <li><strong>Creatina:</strong> 5 g con el batido de recuperación, nunca justo antes de jugar.</li>
-      </ul>
-    </div>
-
-  </div>
+  </details>
 </div>
 
 <!-- HIDRATACIÓN Y TEMPORADA -->
@@ -1130,7 +936,7 @@ const days = [
     sport: "🏆 Partido",
     sportClass: "crossfit",
     sportBanner: "Sábado · Partido con Torrent Cadete A · ~2.100 kcal · Máxima energía disponible",
-    suppl: "📌 Esta semana (partido sáb 15:00 h y dom 8:00 h) sigue el planning especial de la sección «Fin de semana de partidos»: sustituye los horarios y comidas de este día.\n💧 Día de partido: bebe 500 ml al levantarte, y lleva la bebida isotónica casera.\n⚽ No tomar creatina justo antes del partido — tomarla el domingo en la recuperación.",
+    suppl: "💧 Día de partido: bebe 500 ml al levantarte, y lleva la bebida isotónica casera.\n⚽ No tomar creatina justo antes del partido — tomarla el domingo en la recuperación.",
     libre: true,
     meals: [
       {
@@ -1183,7 +989,7 @@ const days = [
     sport: "😴 Descanso activo",
     sportClass: "rest",
     sportBanner: "Domingo · Recuperación completa · ~1.900 kcal · ~95 g proteína · Preparar la semana",
-    suppl: "📌 Esta semana (Juvenil a las 8:00 h) sigue el planning especial de la sección «Fin de semana de partidos» hasta la comida; merienda y cena, como siempre.\n⚽ Creatina: 5 g hoy (mantenimiento en día de descanso — dosis diaria constante es lo que funciona).\n🍳 Buen momento para preparar las lentejas del lunes y el estofado del viernes.",
+    suppl: "⚽ Creatina: 5 g hoy (mantenimiento en día de descanso — dosis diaria constante es lo que funciona).\n🍳 Buen momento para preparar las lentejas del lunes y el estofado del viernes.",
     libre: false,
     meals: [
       {
@@ -1241,11 +1047,11 @@ const shopCategories = [
       { name: "Lentejas cocidas (bote)", qty: "2–3 botes" },
       { name: "Garbanzos cocidos (bote)", qty: "2 botes" },
       { name: "Alubias blancas cocidas (bote)", qty: "2 botes" },
-      { name: "Tofu firme fresco (refrigerado — no de bote)", qty: "500–600 g" },
+      { name: "Tofu firme fresco (refrigerado — no de bote)", qty: "400–500 g" },
       { name: "Pechuga de pollo", qty: "500–600 g" },
       { name: "Atún al natural (latas)", qty: "3–4 latas" },
       { name: "Merluza o filete pescado blanco", qty: "2 raciones" },
-      { name: "Yogur de soja natural", qty: "10–11 unidades" },
+      { name: "Yogur de soja natural", qty: "7–8 unidades" },
       { name: "Fiambre de pavo >90%", qty: "200 g" },
       { name: "Jamón cocido", qty: "150 g" },
       { name: "Queso fresco batido", qty: "150 g" }
@@ -1260,15 +1066,13 @@ const shopCategories = [
       { name: "Tortillas integrales o de avena", qty: "1 paquete" },
       { name: "Pasta integral", qty: "400 g" },
       { name: "Arroz integral", qty: "500 g" },
-      { name: "Arroz blanco (miércoles y domingo de partidos)", qty: "250 g" },
+      { name: "Arroz blanco (acompañamiento del miércoles)", qty: "100 g" },
       { name: "Fideos o estrellitas (sopa)", qty: "200 g" },
       { name: "Patatas medianas", qty: "6–8 unidades" },
       { name: "Granola sin azúcares añadidos", qty: "300 g" },
-      { name: "Tortitas de arroz", qty: "3 paquetes" },
+      { name: "Tortitas de arroz", qty: "2 paquetes" },
       { name: "Mermelada sin azúcar añadido", qty: "1 bote pequeño" },
-      { name: "Plátanos maduros (incluye fin de semana de partidos)", qty: "9–10 unidades" },
-      { name: "Naranjas o zumo natural sin azúcar (desayuno pre-partido y plan B)", qty: "5–6 uds o 1 L" },
-      { name: "Dátiles medjool (media parte, opcional)", qty: "4–6 unidades" },
+      { name: "Plátanos maduros", qty: "5–6 unidades" },
       { name: "Kiwis", qty: "4–5 unidades" },
       { name: "Peras", qty: "4–5 unidades" },
       { name: "Manzanas", qty: "4–5 unidades" },
@@ -1295,7 +1099,7 @@ const shopCategories = [
     label: "🧄 Extras y verduras",
     cls: "cat-extra",
     items: [
-      { name: "Bebida vegetal de soja sin azúcar (incluye batidos de recuperación)", qty: "3 litros" },
+      { name: "Bebida vegetal de soja o avena", qty: "2–3 litros" },
       { name: "Tomate triturado o salsa de tomate", qty: "3–4 bricks" },
       { name: "Caldo vegetal", qty: "2 briks" },
       { name: "Espinacas frescas", qty: "200 g" },
