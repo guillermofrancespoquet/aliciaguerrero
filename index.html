@@ -7,186 +7,131 @@
 <link rel="apple-touch-icon" href="Logo.png">
 <meta name="apple-mobile-web-app-title" content="NutriLogos">
 <meta name="application-name" content="NutriLogos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
+  :root{--t900:#04342C;--t800:#085041;--t600:#0F6E56;--t400:#1D9E75;--t100:#9FE1CB;--t50:#E1F5EE;
+    --gold:#B8956A;--gold-dk:#7A5A38;--gold-50:#F5EDE0;--g900:#1a1a18;--g700:#444441;--g500:#5F5E5A;--g400:#6A6963;
+    --g200:#D3D1C7;--g100:#F1EFE8;--bg:#FAFAF8;--sf:#fff;--bd:rgba(0,0,0,.09);--bdm:rgba(0,0,0,.15);
+    --pill-n:#E3DFD2;--pill-g:#C4E8D6;--pill-au:#EAD9BD;--btn:#17805F;--btn-h:#126B50;
+    --f:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, sans-serif; background: #fff; color: #1a1a1a; padding: 1.5rem; max-width: 860px; margin: 0 auto; }
+  body { font-family: var(--f); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; background: var(--bg); color: var(--g900); padding: 1.5rem; max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; color: var(--t900); letter-spacing: -.01em; margin-bottom: 0.25rem; }
+  .subtitle { font-size: 13px; color: var(--g400); margin-bottom: 1.5rem; }
+  .section-label { font-size: 13px; font-weight: 700; color: var(--t800); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--bd); }
 
-  /* ── PLAN SEMANAL ── */
+  /* ── MENÚ POR DÍAS ── */
   .pn-days { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
-  .pn-day-btn { padding: 6px 14px; font-size: 13px; border: 1px solid #ccc; border-radius: 8px; background: transparent; color: #555; cursor: pointer; transition: background 0.15s; }
-  .pn-day-btn:hover { background: #f4f4f4; }
-  .pn-day-btn.active { background: #f0f0f0; color: #111; border-color: #888; font-weight: 500; }
+  .pn-day-btn { padding: 6px 14px; font-size: 13px; border: .5px solid var(--bdm); border-radius: 8px; background: var(--sf); color: var(--g500); font-family: var(--f); font-weight: 500; cursor: pointer; transition: background 0.15s; }
+  .pn-day-btn:hover { background: var(--t50); }
+  .pn-day-btn.active { background: var(--t900); color: #fff; border-color: var(--t900); }
   .pn-meals { display: grid; gap: 10px; }
-  .pn-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; }
+  .pn-card { background: var(--sf); border: .5px solid var(--bdm); border-radius: 16px; box-shadow: 0 2px 10px rgba(4,52,44,.05); padding: 1rem 1.25rem; }
   .pn-meal-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .pn-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 8px; white-space: nowrap; }
-  .badge-d   { background: #EAF3DE; color: #3B6D11; }
-  .badge-a   { background: #E1F5EE; color: #0F6E56; }
-  .badge-me  { background: #EEEDFE; color: #3C3489; }
-  .badge-c   { background: #FAECE7; color: #993C1D; }
-  .badge-ce  { background: #F3E8FF; color: #6B21A8; }
-  .badge-libre { background: #FBEAF0; color: #993556; }
-  .pn-time { font-size: 12px; color: #aaa; }
-  .pn-name { font-size: 15px; font-weight: 500; color: #111; margin-bottom: 4px; }
-  .pn-note { font-size: 12px; color: #888; border-left: 2px solid #ddd; padding-left: 8px; line-height: 1.5; }
-  .pn-extra-tag { display: inline-block; font-size: 11px; font-weight: 500; background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; border-radius: 6px; padding: 2px 8px; margin-bottom: 6px; }
-  .pn-batch-tag  { display: inline-block; font-size: 11px; font-weight: 500; background: #FFF8E1; color: #795700; border: 1px solid #F0D060; border-radius: 6px; padding: 2px 8px; margin-bottom: 6px; }
-  .pn-sport-banner { border-radius: 8px; padding: 8px 12px; font-size: 12px; margin-bottom: 10px; }
-  .pn-sport-banner.fuerza   { background: #E6F1FB; border: 1px solid #B5D4F4; color: #0C447C; }
-  .pn-sport-banner.run      { background: #EAF3DE; border: 1px solid #C0DD97; color: #27500A; }
-  .pn-sport-banner.crossfit { background: #FAEEDA; border: 1px solid #FAC775; color: #633806; }
-  .pn-sport-banner.rest     { background: #F1EFE8; border: 1px solid #D3D1C7; color: #444441; }
-  .pn-libre-banner { background: #FBEAF0; border: 1px solid #F4C0D1; border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #72243E; margin-bottom: 10px; }
-  .pn-supp-banner { background: #F3F0FB; border: 1px solid #C9BFEF; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #3C2E7A; margin-bottom: 10px; line-height: 1.7; }
-  .pn-batch-section { background: #FFFDE7; border: 1px solid #F0D060; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 10px; }
-  .pn-batch-section h3 { font-size: 13px; font-weight: 600; color: #795700; margin-bottom: 8px; }
-  .pn-batch-section ul { padding-left: 1.1rem; font-size: 13px; color: #555; line-height: 1.85; }
-  .pn-batch-section .bc-note { font-size: 12px; color: #888; margin-top: 10px; border-left: 2px solid #F0D060; padding-left: 8px; }
-  .pn-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #e5e5e5; }
-  .pn-legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #777; }
-  h1 { font-size: 20px; font-weight: 500; margin-bottom: 0.25rem; }
-  .subtitle { font-size: 13px; color: #777; margin-bottom: 1.5rem; }
+  .pn-badge { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .badge-d   { background: var(--gold-50); color: var(--gold-dk); }
+  .badge-a   { background: var(--t50);     color: var(--t800); }
+  .badge-c   { background: var(--pill-g);  color: var(--t900); }
+  .badge-me  { background: var(--pill-n);  color: var(--g700); }
+  .badge-ce  { background: var(--t800);    color: #fff; }
+  .badge-libre { background: var(--pill-au); color: var(--gold-dk); }
+  .pn-time { font-size: 12px; color: var(--g400); }
+  .pn-name { font-size: 15px; font-weight: 500; color: var(--g900); margin-bottom: 4px; }
+  .pn-note { font-size: 12px; color: var(--g400); border-left: 2px solid var(--gold); padding-left: 8px; line-height: 1.5; }
+  .pn-extra-tag, .pn-batch-tag, .pn-receta-tag { display: inline-block; font-size: 11px; font-weight: 500; border-radius: 20px; padding: 2px 8px; margin-bottom: 6px; }
+  .pn-extra-tag { background: var(--t50); color: var(--t800); border: 1px solid var(--t100); }
+  .pn-batch-tag { background: var(--gold-50); color: var(--gold-dk); border: 1px solid var(--pill-au); }
+  .pn-receta-tag { background: var(--pill-n); color: var(--g700); border: .5px solid var(--g200); text-decoration: none; cursor: pointer; }
+  .pn-receta-tag:hover { background: var(--g200); }
+  .pn-sport-banner, .pn-libre-banner, .pn-supp-banner { border-radius: 12px; font-size: 12px; margin-bottom: 10px; }
+  .pn-sport-banner { padding: 8px 12px; }
+  .pn-sport-banner.fuerza   { background: var(--t50); border: 1px solid var(--t100); color: var(--t800); }
+  .pn-sport-banner.run      { background: var(--gold-50); border: 1px solid var(--t100); color: var(--t800); }
+  .pn-sport-banner.crossfit { background: var(--gold-50); border: 1px solid var(--pill-au); color: var(--gold-dk); }
+  .pn-sport-banner.rest     { background: var(--g100); border: 1px solid var(--g200); color: var(--g700); }
+  .pn-libre-banner { background: var(--gold-50); border: 1px solid var(--pill-au); padding: 8px 12px; color: var(--gold-dk); }
+  .pn-supp-banner { background: var(--t50); border: 1px solid var(--t100); padding: 10px 14px; color: var(--t900); line-height: 1.7; }
+  .pn-batch-section { background: var(--gold-50); border: 1px solid var(--pill-au); border-radius: 16px; padding: 1rem 1.25rem; margin-bottom: 10px; }
+  .pn-batch-section h3 { font-size: 13px; font-weight: 600; color: var(--gold-dk); margin-bottom: 8px; }
+  .pn-batch-section ul { padding-left: 1.1rem; font-size: 13px; color: var(--g500); line-height: 1.85; }
+  .pn-batch-section .bc-note { font-size: 12px; color: var(--g400); margin-top: 10px; border-left: 2px solid var(--gold); padding-left: 8px; }
+  .pn-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--bdm); }
+  .pn-legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--g400); }
+  .pn-ing-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .pn-ing, .pn-receta-ing, .pn-receta-meta-pill { display: inline-block; font-size: 12px; background: var(--g100); border: .5px solid var(--bd); border-radius: 20px; }
+  .pn-ing { padding: 3px 9px; color: var(--g700); line-height: 1.4; }
 
-  /* ── PERFIL DE LA PERSONA ── */
-  .pn-perfil { margin-bottom: 2rem; }
-  .pn-perfil-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 0.25rem; }
-  .pn-perfil-score { font-size: 12px; font-weight: 500; background: #EAF3DE; color: #3B6D11; border: 1px solid #C0DD97; border-radius: 8px; padding: 2px 10px; }
-  .pn-perfil-sub { font-size: 13px; color: #777; margin-bottom: 1rem; }
-  .pn-perfil-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
-  .pn-perfil-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  @media (max-width: 600px) {
-    .pn-perfil-grid { grid-template-columns: repeat(2, 1fr); }
-    .pn-perfil-grid-2 { grid-template-columns: 1fr; }
-  }
-  .pn-metric { background: #f7f7f7; border-radius: 10px; padding: 0.75rem 1rem; }
-  .pn-metric-lbl { font-size: 11px; color: #999; margin-bottom: 3px; }
-  .pn-metric-val { font-size: 18px; font-weight: 500; color: #111; }
-  .pn-metric-sub { font-size: 11px; color: #bbb; margin-top: 2px; }
-  .pn-impresiones { border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; }
-  .pn-impresiones-title { font-size: 12px; font-weight: 500; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
-  .pn-imp-item { font-size: 13px; color: #444; line-height: 1.65; padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0; display: flex; gap: 8px; align-items: flex-start; }
+  /* ── IMPRESIONES ── */
+  .pn-impresiones { border: .5px solid var(--bdm); border-radius: 16px; box-shadow: 0 2px 10px rgba(4,52,44,.05); padding: 1rem 1.25rem; }
+  .pn-imp-item { font-size: 13px; color: var(--g700); line-height: 1.65; padding: 0.4rem 0; border-bottom: 1px solid var(--bd); display: flex; gap: 8px; align-items: flex-start; }
   .pn-imp-item:last-child { border-bottom: none; padding-bottom: 0; }
   .pn-imp-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
   .pn-imp-dot-green { background: #1D9E75; }
   .pn-imp-dot-blue  { background: #185FA5; }
   .pn-imp-dot-amber { background: #BA7517; }
   .pn-imp-dot-coral { background: #993C1D; }
-  .pn-perfil-divider { border: none; border-top: 1px solid #e5e5e5; margin: 2.5rem 0; }
-  .pn-perfil-section-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-  @media (max-width: 600px) { .pn-perfil-section-row { grid-template-columns: 1fr; } }
-  .pn-antro-card { background: #f7f7f7; border-radius: 10px; padding: 0.75rem 1rem; }
-  .pn-antro-card-title { font-size: 11px; font-weight: 500; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
-  .pn-antro-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; border-bottom: 1px solid #eee; color: #555; }
-  .pn-antro-row:last-child { border-bottom: none; }
-  .pn-antro-val { font-weight: 500; color: #111; }
-  .pn-bio-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; border-bottom: 1px solid #eee; }
-  .pn-bio-row:last-child { border-bottom: none; }
-  .pn-bio-label { color: #777; }
-  .pn-bio-val { font-weight: 500; color: #111; }
-  .pn-bio-badge { font-size: 10px; padding: 1px 7px; border-radius: 6px; font-weight: 500; }
-  .bio-normal { background: #EAF3DE; color: #3B6D11; }
-  .bio-alto   { background: #E6F1FB; color: #185FA5; }
-  .bio-bajo   { background: #FBEAF0; color: #993556; }
-  .pn-soma-card { border: 1px solid #e5e5e5; border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; }
-  .pn-soma-num { text-align: center; }
-  .pn-soma-num-val { font-size: 22px; font-weight: 500; color: #111; }
-  .pn-soma-num-lbl { font-size: 10px; color: #aaa; margin-top: 2px; }
-  .pn-soma-separator { color: #ddd; font-size: 20px; }
-  .section-label { font-size: 12px; font-weight: 500; color: #666; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #ebebeb; }
 
   /* ── LISTA DE COMPRA ── */
   .pn-shop-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem; }
-  .pn-shop-btn { padding: 6px 14px; font-size: 13px; border: 1px solid #ccc; border-radius: 8px; background: transparent; color: #555; cursor: pointer; transition: background 0.15s; }
-  .pn-shop-btn:hover { background: #f4f4f4; }
-  .pn-shop-btn.active { background: #f0f0f0; color: #111; border-color: #888; font-weight: 500; }
-  .pn-shop-btn.active.cat-prot  { background: #E6F1FB; border-color: #B5D4F4; color: #0C447C; }
-  .pn-shop-btn.active.cat-carb  { background: #FAEEDA; border-color: #FAC775; color: #633806; }
-  .pn-shop-btn.active.cat-fat   { background: #EAF3DE; border-color: #C0DD97; color: #27500A; }
-  .pn-shop-btn.active.cat-extra { background: #F1EFE8; border-color: #D3D1C7; color: #444441; }
+  .pn-shop-btn { padding: 6px 14px; font-size: 13px; border: .5px solid var(--bdm); border-radius: 20px; background: var(--sf); color: var(--g500); font-family: var(--f); font-weight: 500; cursor: pointer; transition: background 0.15s; }
+  .pn-shop-btn:hover { background: var(--t50); }
+  .pn-shop-btn.active { background: var(--t900); color: #fff; border-color: var(--t900); }
+  .pn-shop-btn.active.cat-prot  { background: var(--t50);  border-color: var(--t100);   color: var(--t800); }
+  .pn-shop-btn.active.cat-carb  { background: var(--gold-50); border-color: var(--pill-au); color: var(--gold-dk); }
+  .pn-shop-btn.active.cat-fat   { background: var(--pill-g); border-color: var(--t100);  color: var(--t900); }
+  .pn-shop-btn.active.cat-extra { background: var(--g100); border-color: var(--g200);    color: var(--g700); }
   .pn-shop-list { display: grid; gap: 8px; }
-  .pn-shop-item { border: 1px solid #e5e5e5; border-radius: 10px; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; transition: background 0.15s, opacity 0.15s; }
-  .pn-shop-item.cat-prot  { background: #f5f9fe; }
-  .pn-shop-item.cat-carb  { background: #fefaf5; }
-  .pn-shop-item.cat-fat   { background: #f6fbf2; }
-  .pn-shop-item.cat-extra { background: #f8f8f6; }
+  .pn-shop-item { border: .5px solid var(--bdm); border-radius: 14px; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; transition: background 0.15s, opacity 0.15s; }
+  .pn-shop-item.cat-prot  { background: var(--t50); }
+  .pn-shop-item.cat-carb  { background: var(--gold-50); }
+  .pn-shop-item.cat-fat   { background: #EEF8F3; }
+  .pn-shop-item.cat-extra { background: var(--g100); }
   .pn-shop-item:hover { filter: brightness(0.97); }
   .pn-shop-item.done { opacity: 0.38; }
-  .pn-shop-item.done .pn-shop-item-name { text-decoration: line-through; color: #aaa; }
-  .pn-shop-item-name { font-size: 13px; font-weight: 500; color: #111; }
-  .pn-shop-item-qty { font-size: 12px; font-weight: 500; color: #555; white-space: nowrap; text-align: right; }
+  .pn-shop-item.done .pn-shop-item-name { text-decoration: line-through; color: var(--g400); }
+  .pn-shop-item-name { font-size: 13px; font-weight: 500; color: var(--g900); }
+  .pn-shop-item-qty { font-size: 12px; font-weight: 500; color: var(--g500); white-space: nowrap; text-align: right; }
 
-  /* ── INGREDIENTES ENCAPSULADOS EN COMIDAS ── */
-  .pn-ing-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .pn-ing { display: inline-block; font-size: 12px; background: #f4f4f4; border: 1px solid #e8e8e8; border-radius: 6px; padding: 3px 9px; color: #444; line-height: 1.4; }
-  .pn-ing-head { display: block; width: 100%; font-size: 10px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.07em; margin-top: 5px; }
-  .pn-ing-head:first-child { margin-top: 0; }
-
-  /* ── SUPLEMENTACIÓN ── */
-  .pn-supl-block { background: #F3F0FB; border: 1px solid #C9BFEF; border-radius: 12px; padding: 1rem 1.25rem; }
-  .pn-supl-item { display: flex; gap: 10px; align-items: flex-start; padding: 0.5rem 0; border-bottom: 1px solid #DDD8F5; font-size: 13px; color: #333; line-height: 1.5; }
+  /* ── SUPLEMENTACIÓN (solo si se pide) ── */
+  .pn-supl-block { background: var(--t50); border: 1px solid var(--t100); border-radius: 16px; padding: 1rem 1.25rem; }
+  .pn-supl-item { display: flex; gap: 10px; align-items: flex-start; padding: 0.5rem 0; border-bottom: 1px solid var(--t100); font-size: 13px; color: var(--g700); line-height: 1.5; }
   .pn-supl-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .pn-supl-dot { width: 6px; height: 6px; border-radius: 50%; background: #7C5CBF; flex-shrink: 0; margin-top: 6px; }
+  .pn-supl-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--t400); flex-shrink: 0; margin-top: 6px; }
 
   /* ── RECETAS ── */
-  .pn-receta { border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; margin-bottom: 8px; }
-  .pn-receta-header { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.25rem; cursor: pointer; background: #fafafa; transition: background 0.15s; user-select: none; }
-  .pn-receta-header:hover { background: #f3f3f3; }
-  .pn-receta-title { font-size: 14px; font-weight: 500; color: #111; display: flex; align-items: center; gap: 8px; }
-  .pn-receta-arrow { font-size: 12px; color: #aaa; transition: transform 0.2s; }
+  .pn-receta { border: .5px solid var(--bdm); border-radius: 16px; box-shadow: 0 2px 10px rgba(4,52,44,.05); overflow: hidden; margin-bottom: 8px; }
+  .pn-receta-header { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.25rem; cursor: pointer; background: var(--sf); transition: background 0.15s; user-select: none; }
+  .pn-receta-header:hover { background: var(--t50); }
+  .pn-receta-title { font-size: 14px; font-weight: 500; color: var(--g900); display: flex; align-items: center; gap: 8px; }
+  .pn-receta-arrow { font-size: 12px; color: var(--g400); transition: transform 0.2s; }
   .pn-receta.open .pn-receta-arrow { transform: rotate(90deg); }
-  .pn-receta-body { display: none; padding: 1rem 1.25rem; border-top: 1px solid #e5e5e5; background: #fff; }
+  .pn-receta-body { display: none; padding: 1rem 1.25rem; border-top: 1px solid var(--bdm); background: var(--sf); }
   .pn-receta.open .pn-receta-body { display: block; }
   .pn-receta-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1rem; }
-  .pn-receta-meta-pill { font-size: 11px; background: #f4f4f4; border: 1px solid #e8e8e8; border-radius: 6px; padding: 3px 10px; color: #555; }
-  .pn-receta-section { font-size: 11px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.5rem; margin-top: 0.85rem; }
+  .pn-receta-meta-pill { padding: 3px 10px; color: var(--g500); font-size: 11px; }
+  .pn-receta-section { font-size: 11px; font-weight: 700; color: var(--gold-dk); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.5rem; margin-top: 0.85rem; }
   .pn-receta-ings { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 0.5rem; }
-  .pn-receta-ing { font-size: 12px; background: #f4f4f4; border: 1px solid #e8e8e8; border-radius: 6px; padding: 3px 10px; color: #444; }
+  .pn-receta-ing { padding: 3px 10px; color: var(--g700); }
   .pn-receta-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .pn-receta-step { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #444; line-height: 1.55; }
-  .pn-receta-step-num { min-width: 22px; height: 22px; border-radius: 50%; background: #f0f0f0; border: 1px solid #e0e0e0; font-size: 11px; font-weight: 600; color: #666; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-  .pn-receta-tip { font-size: 12px; color: #888; border-left: 2px solid #ddd; padding-left: 8px; margin-top: 0.75rem; line-height: 1.5; }
-
-  /* ── SECCIÓN PERSONALIZADA · FIN DE SEMANA DE PARTIDOS ── */
-  .pp-sec > summary { list-style: none; cursor: pointer; user-select: none; }
-  .pp-sec > summary::-webkit-details-marker { display: none; }
-  .pp-sec > summary::before { content: "▸"; display: inline-block; margin-right: 8px; font-size: 12px; color: #aaa; transition: transform 0.2s; }
-  .pp-sec[open] > summary::before { transform: rotate(90deg); }
-  .pp-sec > summary:hover { color: #0d3d4f; }
-  .pp-grid { display: grid; gap: 10px; }
-  .pp-card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; }
-  .pp-card-title { font-size: 13px; font-weight: 600; color: #111; margin-bottom: 0.6rem; }
-  .pp-text { font-size: 13px; color: #444; line-height: 1.7; margin-bottom: 0.9rem; }
-  .pp-status { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; }
-  .pp-status.next { background: #EBF3FB; border: 1px solid #A8C8E8; }
-  .pp-status.pend { background: #f7f7f7; border: 1px solid #e0e0e0; }
-  .pp-status-ico { font-size: 18px; }
-  .pp-status-name { font-size: 13px; font-weight: 500; color: #111; }
-  .pp-status-sub { font-size: 12px; color: #888; }
-  .pp-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  @media (max-width: 600px) { .pp-tiles { grid-template-columns: repeat(2, 1fr); } }
-  .pp-foot { font-size: 12px; color: #666; margin-top: 0.85rem; padding-top: 0.7rem; border-top: 1px solid #f0f0f0; line-height: 1.6; }
-  .pp-day > summary { list-style: none; cursor: pointer; user-select: none; }
-  .pp-day > summary::-webkit-details-marker { display: none; }
-  .pp-day-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-  .pp-day[open] > .pp-day-head { margin-bottom: 0.4rem; padding-bottom: 0.7rem; border-bottom: 1px solid #f0f0f0; }
-  .pp-day-title { font-size: 15px; font-weight: 600; color: #111; }
-  .pp-day-title::before { content: "▸"; display: inline-block; margin-right: 8px; font-size: 12px; color: #aaa; transition: transform 0.2s; }
-  .pp-day[open] .pp-day-title::before { transform: rotate(90deg); }
-  .pp-day-head:hover .pp-day-title { color: #0d3d4f; }
-  .pp-chip { display: inline-block; font-size: 11px; font-weight: 500; background: #f4f4f4; border: 1px solid #e8e8e8; border-radius: 6px; padding: 2px 9px; color: #555; }
-  .pp-row { display: grid; grid-template-columns: 78px 1fr; gap: 14px; padding: 0.85rem 0; }
-  .pp-row + .pp-row { border-top: 1px solid #f0f0f0; }
-  .pp-time { font-size: 13px; font-weight: 600; color: #0d3d4f; line-height: 1.3; }
-  .pp-time small { display: block; font-size: 10px; font-weight: 500; color: #aaa; margin-top: 2px; }
-  .pp-title { font-size: 14px; font-weight: 500; color: #111; margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-  .pp-hc { font-size: 10px; font-weight: 600; background: #FAEEDA; color: #633806; border: 1px solid #FAC775; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
-  .pp-pr { font-size: 10px; font-weight: 600; background: #E6F1FB; color: #0C447C; border: 1px solid #B5D4F4; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
-  .pp-list { font-size: 13px; color: #444; line-height: 1.8; padding-left: 1.2rem; }
-  @media (max-width: 600px) { .pp-row { grid-template-columns: 1fr; gap: 4px; } .pp-time small { display: inline; margin-left: 6px; } }
+  .pn-receta-step { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--g700); line-height: 1.55; }
+  .pn-receta-step-num { min-width: 22px; height: 22px; border-radius: 50%; background: var(--t50); border: 1px solid var(--t100); font-size: 11px; font-weight: 600; color: var(--t800); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .pn-receta-tip { font-size: 12px; color: var(--g400); border-left: 2px solid var(--gold); padding-left: 8px; margin-top: 0.75rem; line-height: 1.5; }
 
   /* ── BOTÓN IMPRIMIR ── */
-  .pn-print-btn { display: inline-flex; align-items: center; gap: 7px; background: #0d3d4f; color: #fff; border: none; border-radius: 10px; padding: 10px 20px; font-size: 13px; font-weight: 500; cursor: pointer; letter-spacing: 0.02em; }
-  .pn-print-btn:hover { background: #0f4d63; }
+  .pn-print-btn { display: inline-flex; align-items: center; gap: 7px; background: var(--t900); color: var(--sf); border: none; border-radius: 12px; padding: 10px 20px; font-size: 13px; font-weight: 500; cursor: pointer; letter-spacing: 0.02em; font-family: var(--f); }
+  .pn-print-btn:hover { background: var(--t800); }
+
+  /* ── ACCESIBILIDAD ── */
+  button:focus-visible, .pn-shop-item:focus-visible { outline: 2px solid var(--t400); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* ── TABLA SEMANAL Y SU LEYENDA: colores originales ── */
+  #printArea .pn-badge { border-radius: 8px; font-weight: 500; }
+  #printArea .badge-d{background:#EAF3DE;color:#3B6D11}#printArea .badge-a{background:#E1F5EE;color:#0F6E56}
+  #printArea .badge-me{background:#EEEDFE;color:#3C3489}#printArea .badge-c{background:#FAECE7;color:#993C1D}
+  #printArea .badge-ce{background:#F3E8FF;color:#6B21A8}#printArea .badge-libre{background:#FBEAF0;color:#993556}
 
   /* ── IMPRESIÓN ── */
   @media print {
@@ -200,7 +145,7 @@
       align-items: center; justify-content: center;
       padding: 0.5cm; box-sizing: border-box;
     }
-    #printArea .section-label { font-size: 14px !important; margin-bottom: 0.5rem !important; color: #333 !important; }
+    #printArea .section-label { font-size: 14px !important; margin-bottom: 0.5rem !important; color: var(--g700) !important; }
     #printArea table { width: 100% !important; min-width: unset !important; font-size: 11px !important; border-collapse: collapse !important; }
     #printArea th { padding: 8px 6px !important; font-size: 10px !important; }
     #printArea td { padding: 10px 8px !important; font-size: 11px !important; line-height: 1.4 !important; }
@@ -210,224 +155,126 @@
     table { page-break-inside: avoid; }
   }
 </style>
+<style>
+  /* ── SECCIONES PERSONALIZADAS: desplegables, semáforo y selección de alimentos ── */
+  .pp-sec > summary { list-style: none; cursor: pointer; user-select: none; }
+  .pp-sec > summary::-webkit-details-marker { display: none; }
+  .pp-sec > summary::before { content: "▸"; display: inline-block; margin-right: 8px; font-size: 12px; color: var(--g400); transition: transform 0.2s; }
+  .pp-sec[open] > summary::before { transform: rotate(90deg); }
+  .pp-sec > summary:hover { color: var(--t600); }
+  .pp-sec > summary:focus-visible { outline: 2px solid var(--t400); outline-offset: 2px; }
+  .pp-grid { display: grid; gap: 10px; }
+  .pp-card { background: var(--sf); border: .5px solid var(--bdm); border-radius: 16px; box-shadow: 0 2px 10px rgba(4,52,44,.05); padding: 1rem 1.25rem; }
+  .pp-card-title { font-size: 13px; font-weight: 600; color: var(--g900); margin-bottom: 0.6rem; }
+  .pp-text { font-size: 13px; color: var(--g700); line-height: 1.7; margin-bottom: 0.9rem; }
+  .pp-intro { font-size: 12px; color: var(--g400); margin-bottom: 1rem; line-height: 1.6; }
+  .pp-status { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; background: var(--g100); border: 1px solid var(--g200); }
+  .pp-status-ico { font-size: 18px; }
+  .pp-status-name { font-size: 13px; font-weight: 500; color: var(--g700); }
+  .pp-status-sub { font-size: 12px; color: var(--g400); }
+  .pp-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .pp-tile { background: var(--t50); border: 1px solid var(--t100); border-radius: 12px; padding: 10px 12px; }
+  .pp-tile-lbl { font-size: 10px; font-weight: 700; color: var(--t800); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .pp-tile-val { font-size: 20px; font-weight: 700; color: var(--t900); line-height: 1.2; }
+  .pp-tile-sub { font-size: 11px; color: var(--g500); margin-top: 2px; line-height: 1.4; }
+  .pp-list { font-size: 13px; color: var(--g700); line-height: 1.8; padding-left: 1.2rem; }
+  @media (max-width: 600px) { .pp-tiles { grid-template-columns: repeat(2, 1fr); } .hy-three { grid-template-columns: 1fr !important; } }
+
+  .hy-card { border: .5px solid var(--bdm); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(4,52,44,.05); background: var(--sf); }
+  .hy-head { padding: 8px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--bdm); }
+  .hy-head.t { background: var(--t50); color: var(--t800); border-bottom-color: var(--t100); }
+  .hy-head.g { background: var(--pill-g); color: var(--t900); border-bottom-color: var(--t100); }
+  .hy-head.au { background: var(--gold-50); color: var(--gold-dk); border-bottom-color: var(--pill-au); }
+  .hy-body { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .hy-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--g700); line-height: 1.55; }
+  .hy-num { background: var(--t900); color: #fff; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .hy-sub { background: var(--t50); border: 1px solid var(--t100); border-radius: 12px; padding: 10px 14px; margin-top: 4px; }
+  .hy-sub-title { font-size: 11px; font-weight: 700; color: var(--t800); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+  .hy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hy-chip { background: var(--sf); border: 1px solid var(--t100); border-radius: 20px; padding: 2px 10px; font-size: 12px; color: var(--t800); }
+  .hy-chip.g { background: var(--pill-g); border-color: var(--t100); color: var(--t900); padding: 3px 10px; }
+  .hy-small { font-size: 12px; color: var(--g500); line-height: 1.6; margin: 0; }
+  .hy-three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .hy-mini { background: var(--sf); border: 1px solid var(--pill-au); border-radius: 12px; padding: 8px 10px; }
+  .hy-mini b { display: block; font-size: 11px; font-weight: 700; color: var(--gold-dk); margin-bottom: 4px; letter-spacing: .04em; }
+  .hy-mini span { font-size: 12px; color: var(--g500); line-height: 1.6; }
+
+  .sa-card { border: .5px solid var(--bdm); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(4,52,44,.05); background: var(--sf); }
+  .sa-head { background: var(--g100); padding: 8px 14px; font-size: 11px; font-weight: 700; color: var(--g700); text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--bdm); }
+  .sa-row { padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sa-chip { border: 1px solid; border-radius: 20px; padding: 5px 12px; font-size: 12px; font-weight: 500; }
+  .sa-chip.c1 { background: var(--pill-g); border-color: var(--t100); color: var(--t900); font-weight: 700; }
+  .sa-chip.c2 { background: var(--t50); border-color: var(--t100); color: var(--t800); }
+  .sa-chip.c3 { background: var(--gold-50); border-color: var(--pill-au); color: var(--gold-dk); }
+  .sa-chip.c4 { background: var(--g100); border-color: var(--g200); color: var(--g700); font-weight: 400; }
+  .sa-chip.c5 { background: #fdf0f0; border-color: #f4b8b8; color: #993C1D; font-weight: 400; }
+  .sa-sep { color: var(--g200); font-size: 16px; font-weight: 300; }
+  .sa-note { width: 100%; margin-top: 6px; font-size: 11px; color: var(--g400); line-height: 1.5; }
+  .sa-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+</style>
 </head>
 <body>
 
 <h1>Planificación Nutricional — Alicia Guerrero</h1>
-<p class="subtitle">Pérdida de grasa controlada · Base plant-forward · Nueva temporada 2026–27</p>
-
-<!-- BLOQUE DESCRIPCIÓN CLIENTE -->
-<div style="border:1px solid #e5e5e5;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;background:#fafafa;">
-  <div style="font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.75rem;">Descripción del cliente</div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <div style="background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:6px 12px;font-size:12px;color:#333;">
-      <span style="color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px;">Perfil</span>
-      Adolescente · 15 años · 153 cm · 61,6 kg
-    </div>
-    <div style="background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:6px 12px;font-size:12px;color:#333;">
-      <span style="color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px;">Contexto</span>
-      Estudiante de ESO · Torrent Cadete A (lateral derecho)
-    </div>
-    <div style="background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:6px 12px;font-size:12px;color:#333;">
-      <span style="color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px;">Objetivo</span>
-      Pérdida de grasa controlada · Mantener masa muscular
-    </div>
-    <div style="background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:6px 12px;font-size:12px;color:#333;">
-      <span style="color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px;">Hábitos</span>
-      No fuma · No alcohol · Sin datos de sueño
-    </div>
-    <div style="background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:6px 12px;font-size:12px;color:#333;">
-      <span style="color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px;">Aversiones / exclusiones</span>
-      Remolacha · Hervido · Hummus
-    </div>
-  </div>
-</div>
+<p class="subtitle">Pérdida de grasa controlada · Base plant-based · Objetivo 59 kg</p>
 
 <!-- BLOQUE OBJETIVO -->
-<div style="background:#EBF3FB;border:1.5px solid #A8C8E8;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem;">
-  <div style="font-size:11px;font-weight:600;color:#1a4a72;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Objetivo</div>
-  <p style="font-size:14px;font-weight:600;color:#0C3358;line-height:1.65;">Reducir el IMC por debajo de 25 con pérdida de grasa progresiva y controlada durante la nueva temporada 2026–27. Con una talla de 153 cm y un peso actual de 61,6 kg (IMC 26,3), el objetivo es alcanzar los <strong>58,5 kg</strong> (IMC = 25,0), lo que supone una pérdida de aproximadamente <strong>3,1 kg</strong>. A un ritmo sostenible de 0,3–0,5 kg por semana, la estimación es de <strong>8 semanas</strong>. El verano ha supuesto un repunte esperado de peso, habitual en deportistas que reducen su actividad fuera de temporada. Ahora arranca la nueva temporada con el Torrent Cadete A: la carga de entrenamiento sube, el gasto energético también, y las condiciones son óptimas para retomar el progreso.</p>
+<div style="background:var(--t50);border:.5px solid var(--t100);border-radius:16px;padding:1rem 1.25rem;margin-bottom:1.5rem;">
+  <div style="font-size:11px;font-weight:600;color:var(--t800);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Objetivo</div>
+  <p style="font-size:14px;font-weight:600;color:var(--t900);line-height:1.65;">Pasar de 61,2 a 59 kg en unas 8 semanas, a un ritmo de unos 0,25 kg por semana: perder grasa manteniendo el músculo y el rendimiento en el campo. Base plant-based, con proteína en cada comida, carbohidrato ajustado a cada entreno y partido, y legumbres al menos 3 días por semana.</p>
 </div>
 
-<!-- PERFIL -->
-<div class="pn-perfil">
-
-  <div class="pn-perfil-header">
-    <span style="font-size:15px;font-weight:500;color:#111">Perfil de la persona</span>
+<div style="margin-top:2.5rem;">
+  <div class="section-label">Impresiones del profesional</div>
+  <div class="pn-impresiones">
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-green"></div><div><strong>Medimos mejor, planificamos mejor.</strong> Con la antropometría del 06/11 ya tenemos tu talla real y tu composición corporal medidas con un método fiable. Los datos de la bioimpedancia que dependen de la altura (IMC, metabolismo basal, edad metabólica) dejan de ser una referencia; el peso y el agua corporal sí siguen valiendo.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-blue"></div><div><strong>Objetivo: 59 kg, sin prisa.</strong> Un déficit moderado de unas 300 kcal al día sobre tu gasto estimado, lo justo para bajar grasa sin recortar el rendimiento ni el crecimiento. Si bajas más rápido de lo previsto, se sube un poco la comida.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-amber"></div><div><strong>Proteína y energía repartidas.</strong> Unos 100 g de proteína al día repartidos en todas las comidas para proteger el músculo, y más hidratos en los días de campo, sobre todo antes de entrenar.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-blue"></div><div><strong>Platos más flexibles.</strong> Las comidas y cenas te dicen el tipo de proteína y de carbohidrato, con ejemplos, para que puedas elegir con holgura sin salirte del plan. El tofu aparece siempre como opción: iremos transitando hacia él poco a poco. Antes de entrenar o jugar, pasta o arroz blanco; el resto del tiempo, integral, patata o boniato.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-amber"></div><div><strong>Legumbres en los días sin campo.</strong> Los guisos van el jueves y el domingo para que la digestión no moleste a los entrenos. Remójalas la noche anterior y mejorará su digestibilidad.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-coral"></div><div><strong>Hazle caso al semáforo.</strong> Cuando dudes entre dos productos, mira «Selección de alimentos» al final del plan y elige siempre el más verde que puedas. Si un día no te entra el desayuno, no pasa nada: fruta y agua.</div></div>
   </div>
-  <p class="pn-perfil-sub">Alicia Guerrero · 15 años · Adolescente · Valorada el 24/09/2026 por Guillermo Francés</p>
-
-  <div class="pn-perfil-grid" style="margin-bottom:10px">
-    <div class="pn-metric"><div class="pn-metric-lbl">Peso actual</div><div class="pn-metric-val">61,6 kg</div><div style="display:flex;align-items:center;gap:5px;margin-top:3px;"><div class="pn-metric-sub" style="margin:0;">IMC 26,3 · Objetivo 58,5 kg</div><span style="font-size:10px;font-weight:600;color:#C0392B;background:#FEF0EE;border-radius:4px;padding:0px 5px;white-space:nowrap;">↑ +2,15 kg</span></div></div>
-    <div class="pn-metric"><div class="pn-metric-lbl">Talla</div><div class="pn-metric-val">153 cm</div><div class="pn-metric-sub">Adolescente en desarrollo</div></div>
-    <div class="pn-metric"><div class="pn-metric-lbl">% Grasa corporal</div><div class="pn-metric-val">20,4 %</div><div style="display:flex;align-items:center;gap:5px;margin-top:3px;"><div class="pn-metric-sub" style="margin:0;">Leve repunte verano · A reducir</div><span style="font-size:10px;font-weight:600;color:#C0392B;background:#FEF0EE;border-radius:4px;padding:0px 5px;white-space:nowrap;">↑ +0,8%</span></div></div>
-    <div class="pn-metric"><div class="pn-metric-lbl">Peso sin grasa (LBM)</div><div class="pn-metric-val">49,1 kg</div><div style="display:flex;align-items:center;gap:5px;margin-top:3px;"><div class="pn-metric-sub" style="margin:0;">Masa magra bien conservada</div><span style="font-size:10px;font-weight:600;color:#1D9E75;background:#EAF3DE;border-radius:4px;padding:0px 5px;white-space:nowrap;">↑ +1,3 kg</span></div></div>
-  </div>
-  <div class="pn-perfil-grid" style="margin-bottom:1.75rem">
-    <div class="pn-metric"><div class="pn-metric-lbl">TMB (bioimpedancia)</div><div class="pn-metric-val">1.429 kcal</div><div style="display:flex;align-items:center;gap:5px;margin-top:3px;"><div class="pn-metric-sub" style="margin:0;">FA temporada ≈ 1,55 → TEE ~2.215 kcal</div><span style="font-size:10px;font-weight:600;color:#1D9E75;background:#EAF3DE;border-radius:4px;padding:0px 5px;white-space:nowrap;">↑ +26</span></div></div>
-    <div class="pn-metric"><div class="pn-metric-lbl">Edad metabólica</div><div class="pn-metric-val">18 años</div><div class="pn-metric-sub">A mejorar con actividad y hábitos</div></div>
-    <div class="pn-metric"><div class="pn-metric-lbl">Agua corporal</div><div class="pn-metric-val">54,7 %</div><div style="display:flex;align-items:center;gap:5px;margin-top:3px;"><div class="pn-metric-sub" style="margin:0;">Normal · Objetivo mantener</div><span style="font-size:10px;font-weight:600;color:#C0392B;background:#FEF0EE;border-radius:4px;padding:0px 5px;white-space:nowrap;">↓ −0,5%</span></div></div>
-    <div class="pn-metric"><div class="pn-metric-lbl">Índice grasa subcutánea</div><div class="pn-metric-val">17,5 %</div><div style="display:flex;align-items:center;gap:5px;margin-top:3px;"><div class="pn-metric-sub" style="margin:0;">Leve subida verano · A reducir</div><span style="font-size:10px;font-weight:600;color:#C0392B;background:#FEF0EE;border-radius:4px;padding:0px 5px;white-space:nowrap;">↑ +0,6%</span></div></div>
-  </div>
-
-  <div>
-    <div class="section-label">Datos bioimpedancia</div>
-    <div class="pn-antro-card">
-      <div class="pn-antro-card-title">Composición corporal (Arboleaf · 24/09/2026) — comparativa vs. 26/06/2026</div>
-      <div class="pn-bio-row"><span class="pn-bio-label">Peso</span><div style="display:flex;gap:6px;align-items:center"><span class="pn-bio-val">61,6 kg</span><span class="pn-bio-badge bio-alto">Alto</span><span style="font-size:11px;color:#C0392B;font-weight:500;">↑ +2,15 kg</span></div></div>
-      <div class="pn-bio-row"><span class="pn-bio-label">IMC</span><div style="display:flex;gap:6px;align-items:center"><span class="pn-bio-val">26,3</span><span class="pn-bio-badge bio-alto">Alto</span><span style="font-size:11px;color:#C0392B;font-weight:500;">↑ +0,9</span></div></div>
-      <div class="pn-bio-row"><span class="pn-bio-label">Grasa corporal</span><div style="display:flex;gap:6px;align-items:center"><span class="pn-bio-val">20,4 %</span><span class="pn-bio-badge bio-alto">Alto</span><span style="font-size:11px;color:#C0392B;font-weight:500;">↑ +0,8%</span></div></div>
-      <div class="pn-bio-row"><span class="pn-bio-label">TMB</span><div style="display:flex;gap:6px;align-items:center"><span class="pn-bio-val">1.429 kcal</span><span class="pn-bio-badge bio-normal">Normal</span><span style="font-size:11px;color:#1D9E75;font-weight:500;">↑ +26 kcal</span></div></div>
-      <div class="pn-bio-row"><span class="pn-bio-label">Peso sin grasa (LBM)</span><div style="display:flex;gap:6px;align-items:center"><span class="pn-bio-val">49,1 kg</span><span class="pn-bio-badge bio-normal">Normal</span><span style="font-size:11px;color:#1D9E75;font-weight:500;">↑ +1,3 kg</span></div></div>
-      <div class="pn-bio-row"><span class="pn-bio-label">Índice grasa subcutánea</span><div style="display:flex;gap:6px;align-items:center"><span class="pn-bio-val">17,5 %</span><span class="pn-bio-badge bio-alto">Alto</span><span style="font-size:11px;color:#C0392B;font-weight:500;">↑ +0,6%</span></div></div>
-      <div class="pn-bio-row"><span class="pn-bio-label">Agua corporal</span><div style="display:flex;gap:6px;align-items:center"><span class="pn-bio-val">54,7 %</span><span class="pn-bio-badge bio-normal">Normal</span><span style="font-size:11px;color:#C0392B;font-weight:500;">↓ −0,5%</span></div></div>
-      <div class="pn-bio-row"><span class="pn-bio-label">Tipo de cuerpo</span><span class="pn-bio-val">Musculatura estándar</span></div>
-      <div class="pn-bio-row"><span class="pn-bio-label">Edad metabólica</span><div style="display:flex;gap:6px;align-items:center"><span class="pn-bio-val">18 años</span><span class="pn-bio-badge bio-bajo">Insuficiente</span></div></div>
-    </div>
-  </div>
-
-  <div style="margin-top:1.75rem">
-    <div class="section-label">Impresiones del profesional</div>
-    <div class="pn-impresiones">
-      <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-amber"></div><div><strong>Repunte de verano esperado y contextualizado.</strong> +2,15 kg de peso y +0,8% de grasa respecto a junio. Es un resultado habitual en deportistas durante la pausa estival: menor carga de entrenamiento y mayor ingesta calórica sin la compensación del gasto deportivo. No es un retroceso preocupante, es el punto de partida para la nueva temporada.</div></div>
-      <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-blue"></div><div><strong>Nuevo objetivo claro: IMC < 25 (58,5 kg).</strong> Con 61,6 kg actuales y 153 cm de talla, el objetivo marcado es alcanzar los 58,5 kg, lo que equivale a un IMC de 25,0. Eso supone reducir 3,1 kg de grasa de forma progresiva — sin prisa, con constancia. A 0,3–0,5 kg/semana, el plazo estimado es de 8 semanas.</div></div>
-      <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-green"></div><div><strong>Nueva temporada con Torrent Cadete A — condiciones óptimas.</strong> El arranque de temporada con entrenamientos regulares (fuerza + campo) eleva el gasto energético y crea el contexto ideal para la pérdida de grasa sin necesidad de restricciones agresivas. El plan se adapta a la nueva carga de entrenamiento.</div></div>
-      <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-coral"></div><div><strong>Retomar creatina con el inicio de temporada.</strong> Tras la pausa de verano, se retoma la suplementación con creatina monohidrato (5 g diarios). El timing coincide con el arranque de entrenamiento estructurado, que es cuando su efecto sobre fuerza y recuperación es más relevante.</div></div>
-    </div>
-  </div>
-
 </div>
 
-<!-- TABLA RESUMEN SEMANAL -->
-<div style="margin-bottom:2rem" id="printArea">
-  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid #ebebeb;">
-    <div style="font-size:12px;font-weight:500;color:#666;text-transform:uppercase;letter-spacing:0.06em;">Menú semanal de un vistazo</div>
+<div id="printArea" style="margin-top:2.5rem;margin-bottom:2rem">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;padding-bottom:0.4rem;border-bottom:1px solid #e8e8e8;">
+    <div class="section-label" style="margin:0;padding:0;border:none;">Menú semanal de un vistazo</div>
     <button class="pn-print-btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
   </div>
   <div style="overflow-x:auto;border-radius:12px;border:1px solid #e5e5e5;">
-    <table style="width:100%;border-collapse:collapse;min-width:800px;font-size:12px;">
+    <table style="width:100%;border-collapse:collapse;min-width:700px;font-size:12px;">
       <thead>
         <tr>
           <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;width:46px;"></th>
-          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Lunes<br><span style="font-size:9px;font-weight:500;text-transform:none;letter-spacing:0;color:#4a6a8a;">⚽ Tecnificación</span></th>
-          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Martes<br><span style="font-size:9px;font-weight:500;text-transform:none;letter-spacing:0;color:#4a6a8a;">⚽ Campo (físico)</span></th>
-          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Miércoles<br><span style="font-size:9px;font-weight:500;text-transform:none;letter-spacing:0;color:#4a6a8a;">⚽ Campo (amplios)</span></th>
-          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Jueves<br><span style="font-size:9px;font-weight:500;text-transform:none;letter-spacing:0;color:#4a6a8a;">😴 Descanso</span></th>
-          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Viernes<br><span style="font-size:9px;font-weight:500;text-transform:none;letter-spacing:0;color:#4a6a8a;">⚽ Campo (analítico)</span></th>
-          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Sábado<br><span style="font-size:9px;font-weight:500;text-transform:none;letter-spacing:0;color:#4a6a8a;">🏆 Partido</span></th>
-          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Domingo<br><span style="font-size:9px;font-weight:500;text-transform:none;letter-spacing:0;color:#4a6a8a;">😴 Descanso</span></th>
-        </tr>
+          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Lunes</th>
+          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Martes</th>
+          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Miércoles</th>
+          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Jueves</th>
+          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Viernes</th>
+          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Sábado</th>
+          <th style="background:#dce8f5;color:#1a2e44;padding:9px 10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-right:1px solid #c5d8ed;">Domingo</th>
+          </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td style="background:#f7f7f7;padding:8px 6px;border-right:2px solid #e0e0e0;border-bottom:1px solid #eee;text-align:center;vertical-align:middle;">
-            <span class="pn-badge badge-d" style="display:inline-block;">D</span>
-          </td>
-          <td style="background:#f9fcf5;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Porridge caliente avena + plátano + crema cacahuete</td>
-          <td style="background:#f9fcf5;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Overnight oats + kiwi + semillas chía</td>
-          <td style="background:#f9fcf5;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Tostadas integral + aguacate + tomate + AOVE</td>
-          <td style="background:#f9fcf5;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Granola + yogur soja + pera + nueces</td>
-          <td style="background:#f9fcf5;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Overnight oats plátano + canela (prep. jueves noche)</td>
-          <td style="background:#f9fcf5;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Smoothie bowl avena + frutos rojos + mango</td>
-          <td style="background:#f9fcf5;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Pan integral + crema cacahuete + plátano + canela</td>
-        </tr>
-        <tr>
-          <td style="background:#f7f7f7;padding:8px 6px;border-right:2px solid #e0e0e0;border-bottom:1px solid #eee;text-align:center;vertical-align:middle;">
-            <span class="pn-badge badge-a" style="display:inline-block;">A</span>
-          </td>
-          <td style="background:#f2fbf7;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">½ bocadillo integral + pavo + tomate + mandarina</td>
-          <td style="background:#f2fbf7;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Tortitas arroz + crema cacahuete + mandarina</td>
-          <td style="background:#f2fbf7;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">½ bocadillo semillas + queso fresco + pavo + uva</td>
-          <td style="background:#f2fbf7;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Fruta temporada (pera/manzana) + puñado frutos secos</td>
-          <td style="background:#f2fbf7;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">½ bocadillo integral + jamón cocido + tomate + kiwi</td>
-          <td style="background:#f2fbf7;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Tortitas arroz + plátano maduro (pre-partido)</td>
-          <td style="color:#aaa;font-style:italic;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">—</td>
-        </tr>
-        <tr>
-          <td style="background:#f7f7f7;padding:8px 6px;border-right:2px solid #e0e0e0;border-bottom:1px solid #eee;text-align:center;vertical-align:middle;">
-            <span class="pn-badge badge-c" style="display:inline-block;">C</span>
-          </td>
-          <td style="background:#f3fdf8;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Lentejas con verduras (guiso, del día anterior)</td>
-          <td style="background:#f3fdf8;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Pasta integral + salsa tomate + tofu salteado</td>
-          <td style="background:#f3fdf8;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Garbanzos con espinacas y tomate + arroz (guiso)</td>
-          <td style="background:#f3fdf8;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Wrap integral + pollo plancha + verduras + yogur soja</td>
-          <td style="background:#f3fdf8;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Estofado de tofu con pimiento y arroz integral</td>
-          <td style="background:#f3fdf8;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Pollo plancha + patatas al horno + ensalada</td>
-          <td style="background:#f3fdf8;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Potaje alubias con puerro y zanahoria (guiso)</td>
-        </tr>
-        <tr>
-          <td style="background:#f7f7f7;padding:8px 6px;border-right:2px solid #e0e0e0;border-bottom:1px solid #eee;text-align:center;vertical-align:middle;">
-            <span class="pn-badge badge-me" style="display:inline-block;">Me</span>
-          </td>
-          <td style="background:#f5f3ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Tortitas arroz + mermelada + mandarina</td>
-          <td style="background:#f5f3ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Tortitas arroz + mermelada + pera</td>
-          <td style="background:#f5f3ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Manzana + crema cacahuete + frutos secos</td>
-          <td style="background:#f5f3ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Kiwi + pera + frutos secos</td>
-          <td style="background:#f5f3ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Yogur soja + caqui o uvas + semillas lino</td>
-          <td style="background:#f5f3ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Galletas avena caseras + yogur soja</td>
-          <td style="background:#f5f3ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Bowl frutas otoño + frutos secos + miel</td>
-        </tr>
-        <tr>
-          <td style="background:#f7f7f7;padding:8px 6px;border-right:2px solid #e0e0e0;border-bottom:1px solid #eee;text-align:center;vertical-align:middle;">
-            <span class="pn-badge badge-ce" style="display:inline-block;">Ce</span>
-          </td>
-          <td style="background:#fdf8ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Ensalada legumbres (alubias + atún + tomate)</td>
-          <td style="background:#fdf8ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Merluza plancha + brócoli vapor + patata</td>
-          <td style="background:#fdf8ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Fajitas de pollo con tortilla integral y aguacate</td>
-          <td style="background:#fdf8ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Crema de calabaza + pan integral + queso fresco</td>
-          <td style="background:#fdf8ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Pizza tortilla avena + mozzarella + verduras</td>
-          <td style="background:#fbeaf0;color:#72243E;font-style:italic;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">🎉 Cena libre</td>
-          <td style="background:#fdf8ff;color:#333;padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;line-height:1.4;">Sopa de fideos con verduras + tostada integral</td>
-        </tr>
-      </tbody>
+      <tbody id="summaryBody"></tbody>
     </table>
   </div>
-  <div style="margin-top:0.75rem;font-size:11px;color:#aaa;line-height:1.6;">~2.000–2.100 kcal días con actividad · ~1.800–1.900 kcal días descanso · ~95–100 g proteína/día · FA temporada 1,55 · Objetivo IMC &lt; 25</div>
-  <div class="pn-legend" style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid #e5e5e5;">
-    <span style="font-size:12px;color:#aaa;margin-right:4px;">Leyenda:</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-d">D</span> Desayuno</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-a">A</span> Almuerzo</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-c">C</span> Comida</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-me">Me</span> Merienda</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-ce">Ce</span> Cena</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-libre">Libre</span> Cena libre</span>
-  </div>
+  <div class="pn-legend" id="tableLegend" style="margin-top:1rem;padding-top:0.75rem;"></div>
 </div>
 
-<!-- MENÚ POR DÍAS -->
 <div style="margin-top:2.5rem;">
   <div class="section-label">Menú desarrollado por días</div>
+  <div class="pn-supp-banner" style="margin-bottom:1rem;">🚦 Antes de elegir un producto (pan, yogur, fiambre, bebida vegetal, aceite…), mira el semáforo de <a href="#seleccion-alimentos" style="color:var(--t800);font-weight:600;">Selección de alimentos</a>: elige siempre la opción más verde que puedas.</div>
   <div class="pn-days" id="dayTabs"></div>
   <div id="dayView"></div>
-  <div class="pn-legend">
-    <span style="font-size:12px;color:#aaa;margin-right:4px;">Comidas:</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-d">D</span> Desayuno</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-a">A</span> Almuerzo</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-c">C</span> Comida</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-me">Me</span> Merienda</span>
-    <span class="pn-legend-item"><span class="pn-badge badge-ce">Ce</span> Cena</span>
-  </div>
+  <div class="pn-legend" id="dayLegend"></div>
 </div>
 
-<!-- LISTA DE COMPRA -->
 <div style="margin-top:2.5rem;">
   <div class="section-label">Lista de compra semanal</div>
   <div class="pn-shop-tabs" id="shopTabs"></div>
   <div id="shopView"></div>
 </div>
 
-<!-- SUPLEMENTACIÓN -->
-<div style="margin-top:2.5rem;">
-  <div class="section-label">Suplementación recomendada</div>
-  <div class="pn-supl-block">
-    <div class="pn-supl-item">
-      <div class="pn-supl-dot"></div>
-      <div><strong>Creatina monohidrato — retomada con inicio de temporada.</strong> Tras la pausa de verano, se retoma la suplementación con creatina monohidrato al arranque de la temporada 2026–27 con el Torrent Cadete A. Dosis: 5 g diarios, preferiblemente en el post-entrenamiento. Según las revisiones actuales de la literatura científica, la creatina es segura en deportistas adolescentes cuando se usa a dosis estándar y bajo supervisión.</div>
-    </div>
-  </div>
-</div>
-
-<!-- RECETAS -->
 <div style="margin-top:2.5rem;">
   <div class="section-label">Recetas</div>
   <div id="recetasList"></div>
@@ -437,892 +284,1178 @@
 <div style="margin-top:2.5rem;" id="seccion-partidos">
   <details class="pp-sec">
     <summary class="section-label">Fin de semana de partidos</summary>
-
     <div class="pp-grid">
-
-      <!-- Calendario -->
       <div class="pp-card">
         <div class="pp-card-title">📅 Calendario de partidos</div>
-        <div style="display:grid;gap:6px;">
-          <div class="pp-status pend">
-            <div class="pp-status-ico">⬜</div>
-            <div>
-              <div class="pp-status-name" style="color:#555;">Próximo partido · pendiente de confirmar</div>
-              <div class="pp-status-sub">Se añadirá aquí en cuanto haya fecha y hora.</div>
-            </div>
+        <div class="pp-status">
+          <div class="pp-status-ico">⬜</div>
+          <div>
+            <div class="pp-status-name">Próximo partido · pendiente de confirmar</div>
+            <div class="pp-status-sub">Se añadirá aquí en cuanto haya fecha y hora.</div>
           </div>
         </div>
       </div>
-
-      <!-- Estrategia -->
       <div class="pp-card">
-        <div class="pp-card-title" style="color:#185FA5;">📈 Estrategia: llenar el depósito y recuperar rápido</div>
+        <div class="pp-card-title" style="color:var(--t800);">📈 Estrategia: llenar el depósito y recuperar rápido</div>
         <p class="pp-text">El objetivo es que llegues con el glucógeno lleno y te recuperes bien. Las cantidades sustituyen al menú habitual de los días de partido.</p>
         <div class="pp-tiles">
-          <div class="pn-metric"><div class="pn-metric-lbl">HC · 4 h antes</div><div class="pn-metric-val">≈ 90 g</div><div class="pn-metric-sub">1,5 g/kg · comida principal</div></div>
-          <div class="pn-metric"><div class="pn-metric-lbl">HC · 1–2 h antes</div><div class="pn-metric-val">≈ 45 g</div><div class="pn-metric-sub">0,75 g/kg · snack ligero</div></div>
-          <div class="pn-metric"><div class="pn-metric-lbl">HC · recuperación</div><div class="pn-metric-val">≈ 57 g</div><div class="pn-metric-sub">≈ 1 g/kg · en &lt; 45 min</div></div>
-          <div class="pn-metric"><div class="pn-metric-lbl">Proteína · recuperación</div><div class="pn-metric-val">≈ 20 g</div><div class="pn-metric-sub">0,3 g/kg · con los HC</div></div>
+          <div class="pp-tile"><div class="pp-tile-lbl">HC · 4 h antes</div><div class="pp-tile-val">≈ 90 g</div><div class="pp-tile-sub">1,5 g/kg · comida principal</div></div>
+          <div class="pp-tile"><div class="pp-tile-lbl">HC · 1–2 h antes</div><div class="pp-tile-val">≈ 45 g</div><div class="pp-tile-sub">0,75 g/kg · snack ligero</div></div>
+          <div class="pp-tile"><div class="pp-tile-lbl">HC · recuperación</div><div class="pp-tile-val">≈ 60 g</div><div class="pp-tile-sub">≈ 1 g/kg · en &lt; 45 min</div></div>
+          <div class="pp-tile"><div class="pp-tile-lbl">Proteína · recuperación</div><div class="pp-tile-val">≈ 20 g</div><div class="pp-tile-sub">0,3 g/kg · con los HC</div></div>
         </div>
       </div>
-
-      <!-- Reglas rápidas -->
       <div class="pp-card">
         <div class="pp-card-title">📋 Reglas rápidas de los días de partido</div>
         <ul class="pp-list">
-          <li><strong>Nada nuevo</strong> en estas 24 h: ni alimentos que no conozcas ni suplementos.</li>
+          <li><strong>Nada nuevo</strong> en estas 24 h: ni alimentos que no conozcas ni productos nuevos.</li>
           <li><strong>Las 2 h previas a cada partido:</strong> poca grasa y poca fibra — sin frutos secos, aguacate, crema de cacahuete, legumbres ni verdura cruda.</li>
           <li><strong>Si no te entra nada sólido,</strong> mejor líquido (batido, zumo, isotónica) que nada.</li>
           <li><strong>Después de cada partido,</strong> repón 500–750 ml de líquido en las 2 h siguientes.</li>
           <li><strong>Días de partido sin déficit:</strong> si tienes hambre, se come. El plan de pérdida de grasa continúa al día siguiente.</li>
-          <li><strong>Creatina:</strong> 5 g con el batido de recuperación, nunca justo antes de jugar.</li>
         </ul>
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- SECCIÓN PERSONALIZADA · HIDRATACIÓN Y RECUPERACIÓN MUSCULAR -->
+<div style="margin-top:2.5rem;" id="seccion-hidratacion">
+  <details class="pp-sec">
+    <summary class="section-label">Hidratación y recuperación muscular</summary>
+    <p class="pp-intro">Con los entrenamientos regulares de temporada vuelven las necesidades de hidratación estratégica y recuperación post-entreno. El otoño cambia las frutas disponibles: aprovecha las de temporada, cargadas de antioxidantes, fibra y minerales.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+
+      <div class="hy-card">
+        <div class="hy-head t">💧 Hidratación diaria en temporada</div>
+        <div class="hy-body">
+          <div class="hy-row"><span class="hy-num">1</span><div><strong>Objetivo diario: 1,5–2 L de agua.</strong> En otoño las temperaturas bajan, pero el sudor durante el entrenamiento sigue siendo importante. Reparte el agua a lo largo del día, no de golpe. Orina amarillo pálido = buena hidratación.</div></div>
+          <div class="hy-row"><span class="hy-num">2</span><div><strong>En días de entrenamiento o partido:</strong> bebe 500 ml en las 2 h previas, lleva botella al campo y bebe cada 15–20 min, y repón al menos 500 ml en la primera hora después.</div></div>
+          <div class="hy-row"><span class="hy-num">3</span><div><strong>Frutas de otoño = hidratación + micronutrientes.</strong> Kiwi (83 % agua), pera (84 %), manzana (85 %), uva (81 %) y mandarina (87 %) cuentan como fuente hídrica real y son riquísimas en vitamina C y antioxidantes. Si un día no desayunas, una pieza de fruta y un vaso de agua cubren bien el arranque.</div></div>
+          <div class="hy-sub">
+            <div class="hy-sub-title">🍋 Bebida isotónica casera (solo en días de entrenamiento o partido)</div>
+            <div class="hy-chips" style="margin-bottom:8px;">
+              <span class="hy-chip">500 ml agua fría</span><span class="hy-chip">Zumo de ½ limón</span><span class="hy-chip">1 cdita miel</span><span class="hy-chip">1 pizca pequeña de sal</span>
+            </div>
+            <p class="hy-small">Mezcla todo y lleva la botella. La miel aporta glucosa de absorción rápida, el limón potasio y vitamina C, y la pizca de sal repone el sodio perdido por el sudor. <strong>Solo durante o justo antes de hacer deporte</strong>: fuera de ese contexto, agua normal.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hy-card">
+        <div class="hy-head g">🍎 Frutas de otoño recomendadas</div>
+        <div class="hy-body">
+          <p style="font-size:13px;color:var(--g700);line-height:1.6;">El otoño trae frutas densas en nutrientes, fibra y vitamina C. Priorízalas en meriendas, desayunos y de postre:</p>
+          <div class="hy-chips">
+            <span class="hy-chip g">🥝 Kiwi (83 % agua · vitamina C)</span><span class="hy-chip g">🍐 Pera (84 % agua · fibra soluble)</span><span class="hy-chip g">🍎 Manzana (85 % agua · quercetina)</span><span class="hy-chip g">🍇 Uva (81 % agua · resveratrol)</span><span class="hy-chip g">🍊 Mandarina (87 % agua · vitamina C)</span><span class="hy-chip g">🫐 Granada (antioxidantes)</span><span class="hy-chip g">🍊 Caqui (antioxidantes · betacaroteno)</span><span class="hy-chip g">🍌 Plátano (75 % agua · potasio)</span>
+          </div>
+          <p class="hy-small">Además de agua, las frutas de otoño son densas en vitamina C, antioxidantes y fibra prebiótica. La granada y el kiwi favorecen la recuperación muscular y la función digestiva.</p>
+        </div>
+      </div>
+
+      <div class="hy-card">
+        <div class="hy-head au">⚡ Electrolitos desde la alimentación</div>
+        <div class="hy-body">
+          <p style="font-size:13px;color:var(--g700);line-height:1.6;">El sudor durante los entrenamientos lleva sodio, potasio y magnesio. Recuperarlos con la dieta previene calambres, fatiga y bajones de rendimiento:</p>
+          <div class="hy-three">
+            <div class="hy-mini"><b>POTASIO</b><span>Plátano · Mandarina · Patata · Legumbres · Aguacate · Tomate</span></div>
+            <div class="hy-mini"><b>MAGNESIO</b><span>Frutos secos · Semillas · Avena · Legumbres · Brócoli · Chocolate negro</span></div>
+            <div class="hy-mini"><b>SODIO</b><span>Sal en las comidas · Bebida isotónica casera en días de entrenamiento</span></div>
+          </div>
+        </div>
       </div>
 
     </div>
   </details>
 </div>
 
-<!-- HIDRATACIÓN Y TEMPORADA -->
-<div style="margin-top:2.5rem;">
-  <div class="section-label">Hidratación y recuperación muscular</div>
-  <p style="font-size:12px;color:#999;margin-bottom:1rem;line-height:1.6;">Con los entrenamientos regulares de temporada vuelven las necesidades de hidratación estratégica y recuperación post-entreno. El otoño cambia las frutas disponibles — aprovecha las de temporada, cargadas de antioxidantes, fibra y minerales. Esta sección recoge las pautas clave.</p>
-
-  <div style="display:flex;flex-direction:column;gap:10px;">
-
-    <!-- HIDRATACIÓN -->
-    <div style="border:1px solid #B5D4F4;border-radius:12px;overflow:hidden;">
-      <div style="background:#E6F1FB;padding:8px 14px;font-size:11px;font-weight:600;color:#0C447C;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #B5D4F4;">💧 Hidratación diaria en temporada</div>
-      <div style="padding:10px 14px;display:flex;flex-direction:column;gap:8px;">
-        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#333;">
-          <span style="background:#0d3d4f;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px;">1</span>
-          <div><strong>Objetivo diario: 1,5–2 L de agua.</strong> En otoño las temperaturas bajan, pero el sudor durante el entrenamiento sigue siendo importante. Distribuir a lo largo del día, no de golpe. Orina amarillo pálido = buena hidratación.</div>
-        </div>
-        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#333;">
-          <span style="background:#0d3d4f;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px;">2</span>
-          <div><strong>En días de entrenamiento o partido:</strong> bebe 500 ml en las 2h previas, lleva botella al campo y bebe cada 15–20 min, y repón al menos 500 ml en la primera hora después.</div>
-        </div>
-        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#333;">
-          <span style="background:#0d3d4f;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px;">3</span>
-          <div><strong>Frutas de otoño = hidratación + micronutrientes.</strong> Kiwi (83% agua), pera (84%), manzana (85%), uva (81%), mandarina (87%) y granada cuentan como fuente hídrica real y son riquísimas en vitamina C y antioxidantes.</div>
-        </div>
-        <div style="margin-top:10px;background:#f0f7ff;border:1px solid #B5D4F4;border-radius:10px;padding:10px 14px;">
-          <div style="font-size:11px;font-weight:600;color:#0C447C;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;">🍋 Bebida isotónica casera (solo en días de entrenamiento o partido)</div>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
-            <span style="background:#fff;border:1px solid #B5D4F4;border-radius:6px;padding:2px 9px;font-size:12px;color:#0C447C;">500 ml agua fría</span>
-            <span style="background:#fff;border:1px solid #B5D4F4;border-radius:6px;padding:2px 9px;font-size:12px;color:#0C447C;">Zumo de ½ limón</span>
-            <span style="background:#fff;border:1px solid #B5D4F4;border-radius:6px;padding:2px 9px;font-size:12px;color:#0C447C;">1 cdita miel</span>
-            <span style="background:#fff;border:1px solid #B5D4F4;border-radius:6px;padding:2px 9px;font-size:12px;color:#0C447C;">1 pizca pequeña de sal</span>
-          </div>
-          <p style="font-size:11px;color:#555;line-height:1.6;margin:0;">Mezclar todo y llevar en botella. La miel aporta glucosa de absorción rápida, el limón potasio y vitamina C, y la pizca de sal repone el sodio perdido por el sudor. <strong>Solo para usar durante o justo antes de hacer deporte</strong> — fuera de ese contexto, agua normal.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- FRUTAS DE OTOÑO -->
-    <div style="border:1px solid #C0DD97;border-radius:12px;overflow:hidden;">
-      <div style="background:#EAF3DE;padding:8px 14px;font-size:11px;font-weight:600;color:#27500A;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #C0DD97;">🍎 Frutas de otoño recomendadas</div>
-      <div style="padding:10px 14px;">
-        <p style="font-size:13px;color:#333;margin-bottom:8px;line-height:1.6;">El otoño trae frutas densas en nutrientes, fibra y vitamina C. Priorízalas en meriendas, desayunos y de postre:</p>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-          <span style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:6px;padding:3px 10px;font-size:12px;color:#27500A;">🥝 Kiwi (83% agua · vitamina C)</span>
-          <span style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:6px;padding:3px 10px;font-size:12px;color:#27500A;">🍐 Pera (84% agua · fibra soluble)</span>
-          <span style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:6px;padding:3px 10px;font-size:12px;color:#27500A;">🍎 Manzana (85% agua · quercetina)</span>
-          <span style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:6px;padding:3px 10px;font-size:12px;color:#27500A;">🍇 Uva (81% agua · resveratrol)</span>
-          <span style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:6px;padding:3px 10px;font-size:12px;color:#27500A;">🍊 Mandarina (87% agua · vitamina C)</span>
-          <span style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:6px;padding:3px 10px;font-size:12px;color:#27500A;">🫐 Granada (antioxidantes · punicalagins)</span>
-          <span style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:6px;padding:3px 10px;font-size:12px;color:#27500A;">🍊 Caqui (antioxidantes · betacaroteno)</span>
-          <span style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:6px;padding:3px 10px;font-size:12px;color:#27500A;">🍌 Plátano (75% agua · potasio)</span>
-        </div>
-        <p style="font-size:11px;color:#aaa;line-height:1.5;">Además de agua, las frutas de otoño son densas en vitamina C (inmunidad en los meses de resfriados), antioxidantes y fibra prebiótica. La granada y el kiwi en particular favorecen la recuperación muscular y la función digestiva.</p>
-      </div>
-    </div>
-
-    <!-- ELECTROLITOS -->
-    <div style="border:1px solid #FAC775;border-radius:12px;overflow:hidden;">
-      <div style="background:#FAEEDA;padding:8px 14px;font-size:11px;font-weight:600;color:#633806;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #FAC775;">⚡ Electrolitos desde la alimentación</div>
-      <div style="padding:10px 14px;">
-        <p style="font-size:13px;color:#333;margin-bottom:8px;line-height:1.6;">El sudor durante los entrenamientos lleva sodio, potasio y magnesio. Recuperarlos con la dieta previene calambres, fatiga y bajones de rendimiento:</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
-          <div style="background:#fff;border:1px solid #FAC775;border-radius:8px;padding:8px 10px;">
-            <div style="font-size:11px;font-weight:600;color:#633806;margin-bottom:4px;">POTASIO</div>
-            <div style="font-size:12px;color:#555;line-height:1.6;">Plátano · Mandarina · Patata · Legumbres · Aguacate · Tomate</div>
-          </div>
-          <div style="background:#fff;border:1px solid #FAC775;border-radius:8px;padding:8px 10px;">
-            <div style="font-size:11px;font-weight:600;color:#633806;margin-bottom:4px;">MAGNESIO</div>
-            <div style="font-size:12px;color:#555;line-height:1.6;">Frutos secos · Semillas · Avena · Legumbres · Brócoli · Chocolate negro</div>
-          </div>
-          <div style="background:#fff;border:1px solid #FAC775;border-radius:8px;padding:8px 10px;">
-            <div style="font-size:11px;font-weight:600;color:#633806;margin-bottom:4px;">SODIO</div>
-            <div style="font-size:12px;color:#555;line-height:1.6;">Sal en comidas · Bebida isotónica casera en días de entrenamiento</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- SELECCIÓN DE ALIMENTOS -->
-<div style="margin-top:2.5rem;">
+<!-- SECCIÓN PERSONALIZADA · SELECCIÓN DE ALIMENTOS -->
+<div style="margin-top:2.5rem;" id="seleccion-alimentos">
   <div class="section-label">Selección de alimentos</div>
-  <p style="font-size:12px;color:#999;margin-bottom:1rem;line-height:1.6;">Dentro de cada grupo de alimentos hay mejores y peores opciones. Esta guía te ayuda a elegir siempre la opción más favorable para tu objetivo. Lee de izquierda a derecha: la primera opción es la ideal.</p>
-  <div style="display:flex;flex-direction:column;gap:10px;">
-
-    <!-- YOGURES -->
-    <div style="border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
-      <div style="background:#f7f9fb;padding:8px 14px;font-size:11px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #e5e5e5;">🥛 Yogures y lácteos</div>
-      <div style="padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <div style="background:#E6F1FB;border:1px solid #B5D4F4;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;color:#0C447C;">Yogur de soja natural</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500;color:#27500A;">Yogur griego desnatado</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#FAEEDA;border:1px solid #FAC775;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500;color:#633806;">Yogur natural 0%</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#F1EFE8;border:1px solid #D3D1C7;border-radius:8px;padding:5px 12px;font-size:12px;color:#555;">Yogur griego normal</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#fbeaf0;border:1px solid #F4C0D1;border-radius:8px;padding:5px 12px;font-size:12px;color:#72243E;">Yogur griego entero / de sabores</div>
-        <div style="width:100%;margin-top:6px;font-size:11px;color:#aaa;line-height:1.5;">El yogur de soja es la mejor opción: sin colesterol, con proteína vegetal completa, sin lactosa. A igualdad de proteína, gana siempre al yogur lácteo.</div>
-      </div>
-    </div>
-
-    <!-- PAN -->
-    <div style="border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
-      <div style="background:#f7f9fb;padding:8px 14px;font-size:11px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #e5e5e5;">🍞 Pan y tostadas</div>
-      <div style="padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <div style="background:#E6F1FB;border:1px solid #B5D4F4;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;color:#0C447C;">Pan integral masa madre</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500;color:#27500A;">Pan de semillas 100% integral</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#FAEEDA;border:1px solid #FAC775;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500;color:#633806;">Pan integral de molde</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#F1EFE8;border:1px solid #D3D1C7;border-radius:8px;padding:5px 12px;font-size:12px;color:#555;">Pan blanco de molde</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#fbeaf0;border:1px solid #F4C0D1;border-radius:8px;padding:5px 12px;font-size:12px;color:#72243E;">Bollería / pan blanco refinado</div>
-        <div style="width:100%;margin-top:6px;font-size:11px;color:#aaa;line-height:1.5;">El primer ingrediente debe ser "harina integral", no "harina de trigo". Si pone "con cereales" o "multigrano" sin especificar integral, normalmente es pan blanco con colorante.</div>
-      </div>
-    </div>
-
-    <!-- BEBIDA VEGETAL -->
-    <div style="border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
-      <div style="background:#f7f9fb;padding:8px 14px;font-size:11px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #e5e5e5;">🌱 Bebidas vegetales</div>
-      <div style="padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <div style="background:#E6F1FB;border:1px solid #B5D4F4;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;color:#0C447C;">Bebida de soja sin azúcar</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500;color:#27500A;">Bebida de avena sin azúcar</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#FAEEDA;border:1px solid #FAC775;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500;color:#633806;">Bebida de almendra sin azúcar</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#fbeaf0;border:1px solid #F4C0D1;border-radius:8px;padding:5px 12px;font-size:12px;color:#72243E;">Cualquier bebida vegetal con azúcares añadidos</div>
-        <div style="width:100%;margin-top:6px;font-size:11px;color:#aaa;line-height:1.5;">La soja es la única bebida vegetal con perfil proteico completo (6–8 g/vaso). Siempre elegir la versión sin azúcar añadido — revisar etiqueta que no lleve "azúcar" o "sirope" entre los primeros ingredientes.</div>
-      </div>
-    </div>
-
-    <!-- FUENTES DE PROTEÍNA -->
-    <div style="border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
-      <div style="background:#f7f9fb;padding:8px 14px;font-size:11px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #e5e5e5;">💪 Proteína en el almuerzo</div>
-      <div style="padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <div style="background:#E6F1FB;border:1px solid #B5D4F4;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;color:#0C447C;">Pavo cocido >90% carne</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500;color:#27500A;">Jamón cocido >90% carne</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#FAEEDA;border:1px solid #FAC775;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500;color:#633806;">Jamón cocido estándar</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#fbeaf0;border:1px solid #F4C0D1;border-radius:8px;padding:5px 12px;font-size:12px;color:#72243E;">Fiambre de pavo / mortadela / chopped</div>
-        <div style="width:100%;margin-top:6px;font-size:11px;color:#aaa;line-height:1.5;">Buscar siempre en el etiquetado que el porcentaje de carne sea >90%. Los fiambres con menos carne están rellenos de almidones, féculas y aditivos que aportan poco nutricionalmente.</div>
-      </div>
-    </div>
-
-    <!-- ACEITES Y GRASAS -->
-    <div style="border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;">
-      <div style="background:#f7f9fb;padding:8px 14px;font-size:11px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #e5e5e5;">🫒 Aceites y grasas para cocinar</div>
-      <div style="padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <div style="background:#E6F1FB;border:1px solid #B5D4F4;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;color:#0C447C;">AOVE (aceite oliva virgen extra)</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#EAF3DE;border:1px solid #C0DD97;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500;color:#27500A;">Aceite de oliva (virgen)</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#FAEEDA;border:1px solid #FAC775;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:500;color:#633806;">Aceite de girasol alto oleico</div>
-        <span style="color:#ccc;font-size:16px;font-weight:300;">›</span>
-        <div style="background:#fbeaf0;border:1px solid #F4C0D1;border-radius:8px;padding:5px 12px;font-size:12px;color:#72243E;">Mantequilla / margarina / aceite de coco</div>
-        <div style="width:100%;margin-top:6px;font-size:11px;color:#aaa;line-height:1.5;">El AOVE es la grasa de referencia: rica en oleocantal, polifenoles y ácido oleico. Usarlo en crudo o a baja temperatura para preservar sus propiedades. En casa, siempre AOVE.</div>
-      </div>
-    </div>
-
+  <p class="pp-intro">Dentro de cada grupo de alimentos hay mejores y peores opciones. Esta guía funciona como un semáforo: lee de izquierda a derecha y elige siempre la primera opción que puedas.</p>
+  <div class="sa-legend">
+    <span class="sa-chip c1">Ideal</span><span class="sa-chip c2">Muy buena</span><span class="sa-chip c3">Aceptable</span><span class="sa-chip c4">Poco recomendable</span><span class="sa-chip c5">Evitar</span>
   </div>
-</div>
-
-<!-- PRÓXIMA REVISIÓN -->
-<div style="margin-top:2.5rem;">
-  <div class="section-label">Próxima revisión</div>
-  <div style="display:flex;align-items:center;gap:14px;background:#fafafa;border:1px solid #e5e5e5;border-radius:12px;padding:1rem 1.25rem;flex-wrap:wrap;">
-    <div style="font-size:28px;">📅</div>
-    <div style="flex:1;min-width:200px;">
-      <div style="font-size:16px;font-weight:500;color:#111;">Jueves, 29 de octubre de 2026 · 16:30 h</div>
-      <div style="font-size:12px;color:#999;margin-top:3px;">Valoración antropométrica + bioimpedancia · Revisión de adherencia y sensaciones · Ajuste de plan si procede</div>
-      <div style="font-size:12px;color:#1D9E75;margin-top:4px;font-weight:500;">✓ Revisión anterior (22/09) realizada · nueva bioimpedancia registrada el 24/09</div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <div class="sa-card">
+      <div class="sa-head">🥛 Yogures y lácteos</div>
+      <div class="sa-row">
+        <div class="sa-chip c1">Yogur de soja natural</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c2">Yogur griego desnatado</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c3">Yogur natural 0%</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c4">Yogur griego normal</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c5">Yogur griego entero / de sabores</div>
+        <div class="sa-note">El yogur de soja es la mejor opción: sin colesterol, con proteína vegetal completa y sin lactosa. A igualdad de proteína, gana siempre al yogur lácteo.</div>
+      </div>
     </div>
-    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Revisi%C3%B3n+nutricional+%E2%80%94+Alicia+Guerrero&dates=20261029T153000Z%2F20261029T163000Z&details=Revisi%C3%B3n+nutricional+con+Guillermo+Franc%C3%A9s+%28NUTRILOGOS%29.+Alicia+Guerrero+%E2%80%94+Torrent+Cadete+A.&sf=true&output=xml" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:#0d3d4f;color:#fff;text-decoration:none;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:500;letter-spacing:0.02em;white-space:nowrap;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      Añadir al calendario
-    </a>
+    <div class="sa-card">
+      <div class="sa-head">🍞 Pan y tostadas</div>
+      <div class="sa-row">
+        <div class="sa-chip c1">Pan integral masa madre</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c2">Pan de semillas 100% integral</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c3">Pan integral de molde</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c4">Pan blanco de molde</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c5">Bollería / pan blanco refinado</div>
+        <div class="sa-note">El primer ingrediente debe ser «harina integral», no «harina de trigo». Si pone «con cereales» o «multigrano» sin especificar integral, normalmente es pan blanco con colorante.</div>
+      </div>
+    </div>
+    <div class="sa-card">
+      <div class="sa-head">🌱 Bebidas vegetales</div>
+      <div class="sa-row">
+        <div class="sa-chip c1">Bebida de soja sin azúcar</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c2">Bebida de avena sin azúcar</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c3">Bebida de almendra sin azúcar</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c5">Cualquier bebida vegetal con azúcares añadidos</div>
+        <div class="sa-note">La soja es la única bebida vegetal con perfil proteico completo (6–8 g por vaso). Elige siempre la versión sin azúcar añadido: revisa que no lleve «azúcar» o «sirope» entre los primeros ingredientes.</div>
+      </div>
+    </div>
+    <div class="sa-card">
+      <div class="sa-head">💪 Proteína en el almuerzo</div>
+      <div class="sa-row">
+        <div class="sa-chip c1">Pavo cocido >90% carne</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c2">Jamón cocido >90% carne</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c3">Jamón cocido estándar</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c5">Fiambre de pavo / mortadela / chopped</div>
+        <div class="sa-note">Busca en la etiqueta que el porcentaje de carne sea superior al 90 %. Los fiambres con menos carne llevan almidones, féculas y aditivos que aportan poco.</div>
+      </div>
+    </div>
+    <div class="sa-card">
+      <div class="sa-head">🫒 Aceites y grasas para cocinar</div>
+      <div class="sa-row">
+        <div class="sa-chip c1">AOVE (aceite de oliva virgen extra)</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c2">Aceite de oliva (virgen)</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c3">Aceite de girasol alto oleico</div>
+        <span class="sa-sep">›</span>
+        <div class="sa-chip c5">Mantequilla / margarina / aceite de coco</div>
+        <div class="sa-note">El AOVE es la grasa de referencia: rico en polifenoles y ácido oleico. Úsalo en crudo o a baja temperatura para conservar sus propiedades. En casa, siempre AOVE.</div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
 const days = [
   {
-    short: "Lun",
-    full: "Lunes",
-    sport: "⚽ Tecnificación",
-    sportClass: "fuerza",
-    sportBanner: "Lunes · Tecnificación · ~2.000 kcal · ~98 g proteína · Entreno técnico de precisión",
-    suppl: "💧 Día de entreno: bebe 1,5–2 L de agua hoy. Lleva botella a tecnificación.\n⚽ Creatina: 5 g después del entreno, con el batido o directamente en agua.",
-    libre: false,
-    meals: [
+    "short": "Lun",
+    "full": "Lunes",
+    "sport": "⚽ Tecnificación",
+    "sportClass": "fuerza",
+    "sportBanner": "Sesión por la tarde. Lleva botella de agua al entreno.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
       {
-        type: "D",
-        time: "7:30–8:30",
-        name: "Porridge caliente de avena con plátano",
-        tags: [],
-        desc: "½ taza copos de avena (40 g)\n1 vaso bebida de soja o avena (220 ml)\n1 plátano maduro en rodajas\n1 cdita crema de cacahuete 100%\n1 cdita canela\n1 cdita miel",
-        note: "Cocinar 2–3 min en microondas con la bebida vegetal. Añadir el plátano y la crema de cacahuete al final. Opción caliente perfecta para los días frescos de otoño.\n⚠️ Si de buena mañana no entra nada, no pasa nada — puedes saltarte el desayuno y pasar directamente al almuerzo de media mañana."
+        "type": "D",
+        "time": "7:30–8:30",
+        "name": "Porridge caliente de avena con plátano",
+        "tags": [],
+        "desc": "½ taza copos de avena (40 g)\n1 vaso bebida de soja sin azúcar (220 ml)\n1 plátano maduro en rodajas\n1 cdita crema de cacahuete 100%\n1 cdita miel y canela",
+        "short": "Porridge avena + plátano",
+        "note": "si de buena mañana no entra nada, no pasa nada: ese día vale con una pieza de fruta y un vaso de agua, y sigues con el almuerzo. 2–3 min en microondas con la bebida; el plátano y la crema, al final.",
+        "libre": false
       },
       {
-        type: "A",
-        time: "10:30–11:00",
-        name: "½ bocadillo + mandarina",
-        tags: [],
-        desc: "½ bocadillo de pan integral o rústico\nPavo cocido >90% carne\nTomate en rodajas\n1–2 mandarinas",
-        note: "Bocadillo portable. La mandarina es perfecta de otoño: fácil de pelar, dulce y cargada de vitamina C para la inmunidad."
+        "type": "A",
+        "time": "10:30–11:00",
+        "name": "½ bocadillo + mandarinas",
+        "tags": [],
+        "desc": "½ bocadillo de pan integral (60 g)\nPavo cocido >90% carne (40 g) + tomate\n2 mandarinas",
+        "short": "½ bocadillo pavo + fruta",
+        "note": "portable para el instituto. Si dudas entre dos fiambres, elige el que mejor quede en el semáforo de Selección de alimentos.",
+        "libre": false
       },
       {
-        type: "C",
-        time: "14:00–14:30",
-        name: "Lentejas guisadas con verduras 🥘",
-        tags: [],
-        desc: "200 g lentejas cocidas (bote o cocidas el día anterior)\n½ zanahoria + ½ cebolla + 1 diente ajo\n1 tomate maduro triturado\n1 cdita comino + pimentón ahumado\n1 cda AOVE\nPan integral (opcional)",
-        note: "GUISO: preparar la noche anterior o el domingo en batch. Calentar 3 min en microondas. Las lentejas son la base proteica plant-forward perfecta: 18 g proteína/100 g + hierro + fibra."
+        "type": "C",
+        "time": "14:00–14:30",
+        "name": "Pasta blanca con proteína y verduras",
+        "tags": [],
+        "desc": "Carbohidrato (hay entreno): 70 g de pasta blanca en crudo (o arroz blanco)\nProteína a elegir: 130 g de pechuga de pollo en tiras o 180 g de pescado blanco (lubina, dorada, bacalao…)\nVerduras: calabacín, cebolla y tomate cherry (200 g en total)\n3 cdas salsa de tomate + 1 cda AOVE\nOpción vegetal: 150 g de tofu firme fresco (refrigerado, no de bote) marinado con soja y ajo",
+        "short": "Pasta blanca + proteína + verduras",
+        "note": "con entreno por la tarde, pasta o arroz blanco: se digieren mejor y no pesan. Tú eliges la proteína; el tofu es una buena opción para ir probándolo poco a poco.",
+        "libre": false
       },
       {
-        type: "Me",
-        time: "17:00–17:30",
-        name: "Tortitas de arroz + mermelada + mandarina",
-        tags: [],
-        desc: "3–4 tortitas de arroz\n1 cdita mermelada sin azúcar añadido\n1–2 mandarinas",
-        note: "Merienda pre-entreno con HC de absorción rápida. Las tortitas + mermelada dan glucosa disponible para tecnificación sin sobrecargar el estómago. La mandarina suma vitamina C."
+        "type": "Me",
+        "time": "17:00–17:30",
+        "name": "Tortitas con mermelada + dátiles",
+        "tags": [],
+        "desc": "3 tortitas de arroz o de maíz\n1 cda mermelada sin azúcar añadido (15 g)\n2 dátiles",
+        "short": "Tortitas + mermelada + dátiles",
+        "note": "merienda de entreno: hidrato de absorción rápida, sin grasa ni fibra que pesen. Sustituye los dátiles por 1 plátano si prefieres.",
+        "libre": false
       },
       {
-        type: "Ce",
-        time: "21:00–21:30",
-        name: "Ensalada de alubias con atún",
-        tags: [],
-        desc: "1 taza alubias blancas cocidas (bote)\n1 lata atún al natural escurrida\nTomate cherry + pepino\nCebolla morada\n1 cda AOVE + vinagre\nPan integral tostado",
-        note: "Cena rápida ≤10 min, sin cocción. Las alubias + atún completan el perfil proteico del día. Fría y saciante para cerrar bien."
+        "type": "Ce",
+        "time": "21:00–21:30",
+        "name": "Ensalada de alubias con atún",
+        "tags": [],
+        "desc": "80 g alubias blancas en crudo (≈ 200 g cocidas, de bote vale)\n1 lata de atún al natural\nTomate cherry (100 g) + pepino + cebolla\n1 cda AOVE + vinagre\n1 rebanada de pan integral (30 g)",
+        "short": "Ensalada alubias + atún",
+        "note": "legumbre del lunes, sin cocinar si usas bote. Si la cocinas tú: remójalas la noche anterior y mejorará su digestibilidad.",
+        "libre": false
       }
-    ],
-    batchCooking: null
+    ]
   },
   {
-    short: "Mar",
-    full: "Martes",
-    sport: "⚽ Campo Torrent — Físico",
-    sportClass: "run",
-    sportBanner: "Martes · Torrent Cadete A · Entrenamiento físico · ~2.100 kcal · ~100 g proteína",
-    suppl: "💧 Entreno físico exigente: bebe 500 ml antes de salir de casa. Lleva la bebida isotónica casera al campo.\n⚡ Post-entreno: come dentro de los 30–60 min para maximizar la recuperación muscular.",
-    libre: false,
-    meals: [
+    "short": "Mar",
+    "full": "Martes",
+    "sport": "⚽ Campo Torrent — Físico",
+    "sportClass": "run",
+    "sportBanner": "Entrenamiento físico exigente. Bebe 500 ml antes de salir de casa.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
       {
-        type: "D",
-        time: "7:30–8:30",
-        name: "Overnight oats con kiwi",
-        tags: [],
-        desc: "½ taza copos de avena (40 g)\n200 ml bebida vegetal de soja\n1 yogur de soja natural (125 g)\n1 cda semillas de chía\n1 cdita miel\n1–2 kiwis en dados",
-        note: "Preparar la noche anterior en tarro hermético. El kiwi es la fruta de otoño más rica en vitamina C y actinidina (enzima digestiva). Perfecta para desayunar rápido.\n⚠️ Si de buena mañana no entra nada, no pasa nada — puedes saltarte el desayuno y pasar directamente al almuerzo de media mañana."
+        "type": "D",
+        "time": "7:30–8:30",
+        "name": "Overnight oats con kiwi",
+        "tags": [],
+        "recetas": [
+          0
+        ],
+        "desc": "½ taza copos de avena (40 g)\n200 ml bebida de soja sin azúcar\n1 yogur de soja natural (125 g)\n1 cda semillas de chía\n1 cdita miel\n2 kiwis en dados",
+        "short": "Overnight oats + kiwi",
+        "note": "si de buena mañana no entra nada, no pasa nada: ese día vale con una pieza de fruta y un vaso de agua, y sigues con el almuerzo. se prepara la noche anterior en un tarro.",
+        "libre": false
       },
       {
-        type: "A",
-        time: "10:30–11:00",
-        name: "Tortitas de arroz + crema de cacahuete + mandarina",
-        tags: [],
-        desc: "3–4 tortitas de arroz\n1–2 cditas crema de cacahuete 100%\n1–2 mandarinas",
-        note: "Almuerzo portable y sin elaboración. Las tortitas con crema de cacahuete son fáciles de llevar al instituto en una bolsita. La mandarina aporta vitamina C y glucosa rápida antes del entreno físico del martes."
+        "type": "A",
+        "time": "10:30–11:00",
+        "name": "Tortitas con crema de cacahuete + mandarinas",
+        "tags": [],
+        "desc": "3–4 tortitas de arroz o de maíz\n2 cditas crema de cacahuete 100%\n2 mandarinas",
+        "short": "Tortitas + cacahuete + fruta",
+        "note": "se lleva en una bolsita al instituto. La mandarina aporta vitamina C y glucosa rápida antes del físico.",
+        "libre": false
       },
       {
-        type: "C",
-        time: "14:00–14:30",
-        name: "Pasta integral con tofu salteado y tomate",
-        tags: [],
-        desc: "70 g pasta integral en crudo\n150 g tofu firme fresco (refrigerado, no de bote) salteado con ajo y AOVE\nSalsa de tomate casera (2–3 cdas)\n½ pimiento rojo + champiñones\n1 cda AOVE + orégano\n## Opción animal\nSustituir el tofu por 1 pechuga de pollo a la plancha en tiras",
-        note: "≤15 min si la pasta y el tofu se hacen en paralelo. El tofu salteado con ajo queda crujiente y sabroso — preferible al pollo, pero ambos funcionan perfectamente con esta salsa."
+        "type": "C",
+        "time": "14:00–14:30",
+        "name": "Arroz blanco con pollo y verduras salteadas",
+        "tags": [],
+        "desc": "Carbohidrato (hay entreno): 80 g de arroz blanco en crudo (o pasta blanca)\nProteína a elegir: 130 g de pechuga de pollo en tiras o 180 g de pescado blanco\nVerduras: berenjena, pimiento y cebolla (200 g en total)\n1 cucharada pequeña de AOVE (5 g) + ajo y especias\nOpción vegetal: 150 g de tofu firme fresco (refrigerado, no de bote) marinado con soja y ajo",
+        "short": "Arroz blanco + pollo + verduras",
+        "note": "salteado de 15 min. Tú eliges la proteína; el tofu marinado es una opción para ir introduciéndolo.",
+        "libre": false
       },
       {
-        type: "Me",
-        time: "17:00–17:30",
-        name: "Tortitas de arroz + mermelada + pera",
-        tags: [],
-        desc: "3–4 tortitas de arroz\n1 cdita mermelada sin azúcar añadido\n1 pera",
-        note: "Merienda pre-entreno con HC de absorción rápida. Las tortitas + mermelada dan glucosa disponible para el entreno físico del martes sin sobrecargar el estómago. La pera aporta hidratación y fibra suave."
+        "type": "Me",
+        "time": "17:00–17:30",
+        "name": "Plátano, dátiles y tortitas con mermelada",
+        "tags": [],
+        "desc": "1 plátano maduro\n2 dátiles\n2 tortitas de maíz o de arroz con 1 cda de mermelada sin azúcar",
+        "short": "Plátano + dátiles + tortitas",
+        "note": "merienda de pre-entreno físico: fruta + tortitas, fácil de comer y de digerir. Mejor 45–60 min antes de salir.",
+        "libre": false
       },
       {
-        type: "Ce",
-        time: "21:00–21:30",
-        name: "Merluza a la plancha con brócoli y patata",
-        tags: [],
-        desc: "1 filete merluza (150–180 g) a la plancha\n1 taza brócoli al vapor (microondas 3 min)\n1 patata mediana cocida o al horno\n1 cda AOVE + limón",
-        note: "≤15 min. El brócoli al vapor en microondas es el truco: 3 min, cubierto con un plato. El pescado + patata es la cena de recuperación perfecta post-entreno físico."
+        "type": "Ce",
+        "time": "21:00–21:30",
+        "name": "Revuelto de espinacas con claras y boniato asado",
+        "tags": [],
+        "recetas": [
+          9
+        ],
+        "desc": "5 claras de huevo (o 1 huevo entero + 3 claras si te apetece)\n150 g espinacas frescas + 80 g champiñones\n1 boniato mediano asado (200 g)\n1 cda AOVE\n1 rebanada de pan integral (30 g)",
+        "short": "Revuelto espinacas + boniato",
+        "note": "mejor solo claras; el huevo entero, de vez en cuando. El boniato repone el glucógeno tras el físico. Ver receta abajo.",
+        "libre": false
       }
-    ],
-    batchCooking: null
+    ]
   },
   {
-    short: "Mié",
-    full: "Miércoles",
-    sport: "⚽ Campo Torrent — Espacios amplios",
-    sportClass: "run",
-    sportBanner: "Miércoles · Torrent Cadete A · Espacios amplios · ~2.100 kcal · ~100 g proteína",
-    suppl: "💧 Segundo día de campo seguido: hidratación igual de importante. 1,5–2 L hoy.\n⚽ Creatina: 5 g post-entreno. Si llegas tarde, mezclarla con el yogur de la cena.",
-    libre: false,
-    meals: [
+    "short": "Mié",
+    "full": "Miércoles",
+    "sport": "⚽ Campo Torrent — Espacios amplios",
+    "sportClass": "run",
+    "sportBanner": "Trabajo en espacios amplios. Segundo día seguido de campo: 1,5–2 L de agua.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
       {
-        type: "D",
-        time: "7:30–8:30",
-        name: "Tostadas con aguacate y tomate",
-        tags: [],
-        desc: "2 rebanadas pan integral masa madre\n½ aguacate maduro aplastado\n1 tomate en rodajas\n1 cda AOVE\nSal + pimienta + orégano\n1 pieza de fruta (mandarina o pera)",
-        note: "≤5 min. Sin hummus (aversión). El aguacate aplastado sobre tostada integral es el desayuno más fácil y completo: grasa buena + fibra + HC complejos. Variar el pan da otro sabor cada semana.\n⚠️ Si de buena mañana no entra nada, no pasa nada — puedes saltarte el desayuno y pasar directamente al almuerzo de media mañana."
+        "type": "D",
+        "time": "7:30–8:30",
+        "name": "Tostadas con aguacate y tomate",
+        "tags": [],
+        "desc": "2 rebanadas pan integral de masa madre (60 g)\n⅓ de aguacate maduro aplastado (50 g)\n1 tomate en rodajas + 1 cdita AOVE\nSal, pimienta y orégano\n1 pera",
+        "short": "Tostadas aguacate + fruta",
+        "note": "si de buena mañana no entra nada, no pasa nada: ese día vale con una pieza de fruta y un vaso de agua, y sigues con el almuerzo. ≤5 min y mucha fibra.",
+        "libre": false
       },
       {
-        type: "A",
-        time: "10:30–11:00",
-        name: "½ bocadillo + uvas",
-        tags: [],
-        desc: "½ bocadillo pan de semillas integral\nQueso fresco batido o pavo >90%\n1 tomate en rodajas\n1 racimo pequeño uvas",
-        note: "Bocadillo portable con cambio de proteína respecto al lunes. Las uvas son fáciles de llevar al instituto y aportan glucosa + antioxidantes (resveratrol)."
+        "type": "A",
+        "time": "10:30–11:00",
+        "name": "½ bocadillo + uvas",
+        "tags": [],
+        "desc": "½ bocadillo de pan de semillas integral (60 g)\n50 g queso fresco batido (o 40 g de pavo >90%)\nTomate en rodajas\n1 racimo pequeño de uvas (120 g)",
+        "short": "½ bocadillo + uvas",
+        "note": "cambia de proteína respecto al lunes. Las uvas se llevan fácil y suman antioxidantes.",
+        "libre": false
       },
       {
-        type: "C",
-        time: "14:00–14:30",
-        name: "Garbanzos con espinacas y tomate + arroz 🥘",
-        tags: [],
-        desc: "150 g garbanzos cocidos (escurridos)\n150 g espinacas frescas\n2 tomates maduros o ½ bote triturado\n2 dientes ajo + 1 cdita comino\n1 cda AOVE\n## Acompañamiento\n70 g arroz blanco en crudo (≈ 210 g cocido)",
-        note: "GUISO: 15 min en cazuela o preparado el día anterior. Sofreír ajo, añadir tomate triturado, garbanzos y espinacas — se hace sola. El arroz blanco añade los carbs necesarios para el entreno de campo de hoy. Calentar todo junto o servir el arroz al lado."
+        "type": "C",
+        "time": "14:00–14:30",
+        "name": "Pescado blanco con arroz blanco y brócoli",
+        "tags": [],
+        "desc": "Carbohidrato (hay entreno): 80 g de arroz blanco en crudo (o pasta blanca)\nProteína a elegir: 180 g de pescado blanco a la plancha (lubina, dorada, bacalao, gallo…) o 130 g de pechuga de pollo\n1 taza de brócoli al vapor (150 g) + 1 zanahoria\n1 cdita AOVE + limón\nOpción vegetal: 150 g de tofu firme fresco (refrigerado, no de bote) marinado",
+        "short": "Pescado blanco + arroz + brócoli",
+        "note": "el brócoli al vapor son 3 min de microondas tapado con un plato. Cualquier pescado blanco vale: elige el que haya de temporada.",
+        "libre": false
       },
       {
-        type: "Me",
-        time: "17:00–17:30",
-        name: "Manzana + crema de cacahuete + frutos secos",
-        tags: [],
-        desc: "1 manzana mediana en rodajas\n1 cdita crema de cacahuete 100%\n1 puñado nueces o almendras",
-        note: "Merienda pre-entreno campo (espacios amplios). La manzana con crema de cacahuete combina glucosa rápida + grasa + proteína para el trabajo físico de miércoles. Fácil de llevar y comer antes de salir."
+        "type": "Me",
+        "time": "17:00–17:30",
+        "name": "Tortitas con mermelada y plátano",
+        "tags": [],
+        "desc": "3 tortitas de maíz o de arroz\n1 cda mermelada sin azúcar (15 g)\n1 plátano maduro\nSi tienes 1,5 h libres antes de salir: yogur griego ligero + miel + fruta + un puñadito de frutos secos",
+        "short": "Tortitas + mermelada + plátano",
+        "note": "merienda de pre-entreno: hidratos fáciles, sin grasa. La opción del yogur solo si te da tiempo a digerir.",
+        "libre": false
       },
       {
-        type: "Ce",
-        time: "21:00–21:30",
-        name: "Fajitas de pollo con aguacate 🌯",
-        tags: [],
-        desc: "1 pechuga pollo fileteada\n½ pimiento rojo + ½ pimiento verde\n½ cebolla\n2 tortillas integrales o de avena\n½ aguacate en dados\n1 cdita pimentón + comino + AOVE",
-        note: "¡Cena favorita! 20 min. Ver receta completa en sección Recetas. El aguacate sustituye al hummus (aversión). Se puede preparar doble cantidad para tupper del día siguiente."
+        "type": "Ce",
+        "time": "21:00–21:30",
+        "name": "Fajitas de pollo con aguacate",
+        "tags": [],
+        "recetas": [
+          3
+        ],
+        "desc": "130 g pechuga de pollo fileteada\nPimiento rojo y verde + ½ cebolla (180 g)\n2 tortillas integrales o de avena\n¼ de aguacate en dados (40 g)\n1 cdita pimentón + comino + AOVE",
+        "short": "Fajitas de pollo + aguacate",
+        "note": "cena favorita. Receta abajo. Si prefieres, sustituye el pollo por tofu firme fresco (refrigerado, no de bote) marinado.",
+        "libre": false
       }
-    ],
-    batchCooking: null
+    ]
   },
   {
-    short: "Jue",
-    full: "Jueves",
-    sport: "😴 Descanso",
-    sportClass: "rest",
-    sportBanner: "Jueves · Descanso · ~1.850 kcal · ~95 g proteína · Recuperación y recarga",
-    suppl: null,
-    libre: false,
-    meals: [
+    "short": "Jue",
+    "full": "Jueves",
+    "sport": "😴 Descanso",
+    "sportClass": "rest",
+    "sportBanner": "Descanso. Día perfecto para el guiso de legumbres: sin entreno, la digestión no molesta.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
       {
-        type: "D",
-        time: "7:30–8:30",
-        name: "Granola + yogur de soja + pera",
-        tags: [],
-        desc: "40 g granola sin azúcares añadidos\n1 yogur de soja natural (125 g)\n1 pera madura en dados\n1 puñado nueces o almendras\n1 cdita miel (opcional)",
-        note: "Desayuno de descanso, sin prisa. La pera es la fruta de otoño con más fibra soluble (pectina): ideal para la salud intestinal. Mezclar todo en un bol y listo.\n⚠️ Si de buena mañana no entra nada, no pasa nada — puedes saltarte el desayuno y pasar directamente al almuerzo de media mañana."
+        "type": "D",
+        "time": "7:30–8:30",
+        "name": "Granola + yogur de soja + pera",
+        "tags": [],
+        "desc": "30 g granola sin azúcares añadidos\n1 yogur de soja natural (125 g)\n1 pera madura en dados\n1 puñadito de nueces o almendras (15 g)",
+        "short": "Granola + yogur soja + fruta",
+        "note": "si de buena mañana no entra nada, no pasa nada: ese día vale con una pieza de fruta y un vaso de agua, y sigues con el almuerzo. desayuno de descanso, sin prisa.",
+        "libre": false
       },
       {
-        type: "A",
-        time: "10:30–11:00",
-        name: "Fruta de temporada + frutos secos",
-        tags: [],
-        desc: "1–2 piezas fruta de temporada (pera, manzana, caqui...)\n1 puñado frutos secos (nueces, almendras)",
-        note: "Almuerzo sencillo en día de descanso. Sin bocadillo — se reduce ligeramente el volumen al no haber entreno. El caqui es delicioso en otoño, muy dulce y lleno de betacaroteno."
+        "type": "A",
+        "time": "10:30–11:00",
+        "name": "Fruta de temporada + frutos secos",
+        "tags": [],
+        "desc": "2 piezas de fruta de temporada (manzana, mandarina, caqui…)\n1 puñadito de frutos secos (15 g)\n1 yogur de soja natural (125 g)",
+        "short": "Fruta + frutos secos",
+        "note": "almuerzo sencillo de día sin entreno. Cuantas más piezas de fruta, mejor.",
+        "libre": false
       },
       {
-        type: "C",
-        time: "14:00–14:30",
-        name: "Wrap integral con pollo y verduras",
-        tags: [],
-        desc: "1–2 tortillas integrales grandes\n1 pechuga pollo a la plancha en tiras\n1 puñado espinacas frescas\n1 tomate en rodajas\n¼ aguacate en dados o queso fresco\n1 cda yogur de soja (de crema)",
-        note: "≤10 min. Calentar tortilla, rellenar y enrollar. El wrap es la comida rápida más nutritiva: proteína + verdura + HC en un solo gesto. Perfecto para el jueves cuando se quiere algo distinto."
+        "type": "C",
+        "time": "14:00–14:30",
+        "name": "Lentejas guisadas con verduras",
+        "tags": [],
+        "recetas": [
+          4
+        ],
+        "desc": "80 g lentejas secas en crudo (≈ 200 g cocidas) · remojadas la noche anterior\nZanahoria, cebolla y calabacín (200 g en total)\n3 cdas tomate triturado + comino + pimentón\n1 cda AOVE\nCarbohidrato (sin entreno): 30 g arroz integral en crudo, o 1 patata mediana",
+        "short": "Lentejas con verduras",
+        "note": "guiso de día sin entreno, para que no interfiera con el campo. Tip: remoja las lentejas toda la noche y tira el agua: mejora la digestibilidad. Receta abajo.",
+        "libre": false
       },
       {
-        type: "Me",
-        time: "17:00–17:30",
-        name: "Kiwi + pera + frutos secos",
-        tags: [],
-        desc: "1–2 kiwis pelados\n1 pera\n1 puñado nueces o avellanas",
-        note: "Merienda de recuperación con vitamina C (kiwi) y fibra (pera). Sin yogur este día — se simplifica la merienda al no haber entreno."
+        "type": "Me",
+        "time": "17:00–17:30",
+        "name": "Yogur griego ligero con miel, fruta y frutos secos",
+        "tags": [],
+        "desc": "1 yogur griego ligero (125 g)\n1 cdita miel\nFruta cortada: 1 kiwi + ½ pera\n1 puñadito de frutos secos (15 g)",
+        "short": "Yogur griego + fruta + frutos secos",
+        "note": "la merienda más rica para días sin entreno o cuando te da tiempo (1,5 h antes de entrenar).",
+        "libre": false
       },
       {
-        type: "Ce",
-        time: "21:00–21:30",
-        name: "Crema de calabaza + pan integral + queso fresco",
-        tags: [],
-        desc: "1 taza crema de calabaza (bote o casera)\n1–2 rebanadas pan integral tostado\n2–3 cdas queso fresco batido (encima del pan)\n1 cdita AOVE para la crema\nCúrcuma + pimienta negra",
-        note: "≤10 min si la crema es de bote. La crema de calabaza es baja en calorías, alta en betacaroteno y muy saciante. El queso fresco sobre el pan completa la proteína sin necesidad de huevo."
+        "type": "Ce",
+        "time": "21:00–21:30",
+        "name": "Crema de calabaza + pan integral + queso fresco",
+        "tags": [],
+        "recetas": [
+          6
+        ],
+        "desc": "1 plato de crema de calabaza y puerro (350 g, casera o de bote)\n2 rebanadas de pan integral tostado (60 g)\n3 cdas queso fresco batido (80 g) sobre el pan\n1 lata de atún al natural sobre la tostada (o 100 g de tofu firme fresco (refrigerado, no de bote) marinado, a la plancha)\nCúrcuma + pimienta negra + 1 cdita AOVE",
+        "short": "Crema calabaza + tostada",
+        "note": "≤10 min si la crema es de bote. Ligera, saciante y rica en betacaroteno. Receta abajo.",
+        "libre": false
       }
-    ],
-    batchCooking: null
+    ]
   },
   {
-    short: "Vie",
-    full: "Viernes",
-    sport: "⚽ Campo Torrent — Analítico",
-    sportClass: "run",
-    sportBanner: "Viernes · Torrent Cadete A · Entrenamiento analítico · ~2.000 kcal · ~98 g proteína",
-    suppl: "💧 Último entreno de la semana: hidratarse bien antes y después del campo.\n⚽ Creatina: 5 g post-entreno. Mañana hay partido — la recuperación de hoy importa.",
-    libre: false,
-    meals: [
+    "short": "Vie",
+    "full": "Viernes",
+    "sport": "⚽ Campo Torrent — Analítico",
+    "sportClass": "run",
+    "sportBanner": "Trabajo analítico. Mañana hay partido: cena sin excesos.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
       {
-        type: "D",
-        time: "7:30–8:30",
-        name: "Overnight oats con plátano y canela",
-        tags: [],
-        desc: "½ taza copos de avena (40 g)\n200 ml bebida vegetal de soja\n1 plátano maduro en rodajas\n1 cdita canela\n1 cdita miel",
-        note: "Preparar el jueves por la noche en tarro. El viernes es solo abrir la nevera y comer — cero tiempo de elaboración. Perfecto para un día de entreno analítico donde la mañana suele ir justa.\n⚠️ Si de buena mañana no entra nada, no pasa nada — puedes saltarte el desayuno y pasar directamente al almuerzo de media mañana."
+        "type": "D",
+        "time": "7:30–8:30",
+        "name": "Overnight oats con plátano y canela",
+        "tags": [],
+        "recetas": [
+          0
+        ],
+        "desc": "½ taza copos de avena (40 g)\n200 ml bebida de soja sin azúcar\n1 yogur de soja natural (125 g)\n1 plátano maduro en rodajas\n1 cdita miel + canela",
+        "short": "Overnight oats + plátano",
+        "note": "si de buena mañana no entra nada, no pasa nada: ese día vale con una pieza de fruta y un vaso de agua, y sigues con el almuerzo. se prepara el jueves por la noche: el viernes solo abres la nevera.",
+        "libre": false
       },
       {
-        type: "A",
-        time: "10:30–11:00",
-        name: "½ bocadillo + kiwi",
-        tags: [],
-        desc: "½ bocadillo pan integral\nJamón cocido >90%\nTomate en rodajas\n1–2 kiwis",
-        note: "Bocadillo clásico del viernes. El kiwi es el almuerzo de fruta más efectivo: 2 kiwis al día han demostrado mejorar la calidad del sueño y reducir el tiempo de conciliar. Perfecto para un viernes."
+        "type": "A",
+        "time": "10:30–11:00",
+        "name": "½ bocadillo + kiwis",
+        "tags": [],
+        "desc": "½ bocadillo de pan integral (60 g)\nJamón cocido >90% carne (40 g) + tomate\n2 kiwis",
+        "short": "½ bocadillo jamón + fruta",
+        "note": "bocadillo clásico del viernes. Elige el jamón con mejor nota en el semáforo de Selección de alimentos.",
+        "libre": false
       },
       {
-        type: "C",
-        time: "14:00–14:30",
-        name: "Estofado de tofu con pimiento y arroz 🥘",
-        tags: [],
-        desc: "## Marinado del tofu (la noche anterior)\n200 g tofu firme fresco (refrigerado, no de bote) en dados\n2 cdas salsa de soja\n1 diente de ajo picado\n1 cdita pimentón ahumado\nReposo: mínimo 30 min (mejor toda la noche)\n## Resto del estofado\n½ pimiento rojo + ½ pimiento verde\n1 cebolla\n½ taza arroz integral cocido (50 g en crudo)\nCaldo vegetal + comino + laurel\n1 cda AOVE\n## Opción animal\nSustituir el tofu por 150 g de pechuga de pollo o salmón en dados (mismo marinado)",
-        note: "GUISO: preparar el jueves por la noche — se hace solo en 20 min y al día siguiente está mejor. El tofu marinado en soja + ajo gana mucho más sabor que sin marinar. Calentar 3 min en microondas el viernes."
+        "type": "C",
+        "time": "14:00–14:30",
+        "name": "Arroz blanco con proteína y verduras salteadas",
+        "tags": [],
+        "recetas": [
+          10
+        ],
+        "desc": "Carbohidrato (hay entreno): 80 g de arroz blanco en crudo (o pasta blanca)\nProteína a elegir: 180 g de pechuga de pollo o de pescado blanco en tiras\nVerduras: pimiento, cebolla y berenjena (200 g en total)\n1 cda AOVE + ajo y especias\nOpción vegetal: estofado de tofu con pimiento (ver receta abajo): 250 g de tofu firme fresco (refrigerado, no de bote) marinado",
+        "short": "Arroz blanco + proteína + verduras",
+        "note": "salteado de 15 min. El estofado de tofu es opcional y se puede preparar el jueves por la noche: al día siguiente está mejor.",
+        "libre": false
       },
       {
-        type: "Me",
-        time: "17:00–17:30",
-        name: "Yogur de soja + caqui o uvas",
-        tags: [],
-        desc: "1 yogur de soja natural (125 g)\n½ caqui maduro en dados o 1 racimo pequeño uvas\n1 cdita semillas de lino",
-        note: "Merienda pre-entreno analítico. Ligera y no cargante. El caqui es muy dulce en su punto de madurez y tiene más fibra que la manzana. Las semillas de lino aportan omega-3."
+        "type": "Me",
+        "time": "17:00–17:30",
+        "name": "Plátano, tortitas y mermelada",
+        "tags": [],
+        "desc": "1 plátano maduro\n3 tortitas de arroz o de maíz\n1 cda mermelada sin azúcar (15 g)\nSi tienes 1,5 h libres antes de entrenar: yogur griego ligero + miel + fruta + un puñadito de frutos secos",
+        "short": "Plátano + tortitas + mermelada",
+        "note": "ligera y sin grasa antes del analítico. Los dátiles son otra opción de fruta rápida.",
+        "libre": false
       },
       {
-        type: "Ce",
-        time: "21:00–21:30",
-        name: "Pizza rápida con base de tortilla de avena 🍕",
-        tags: [],
-        desc: "1 tortilla de avena (base)\n2–3 cdas tomate triturado\n60 g mozzarella o mozzarella vegana\nToppings al gusto: champiñones, pimiento, aceitunas\n1 cdita AOVE + orégano",
-        note: "≤15 min. Ver receta en Recetas (3 versiones: clásica, pesto, veggie BBQ). Cena del viernes — sabrosa y rápida. Mañana hay partido, así que nada muy pesado esta noche."
+        "type": "Ce",
+        "time": "21:00–21:30",
+        "name": "Pizza rápida con base de tortilla de avena",
+        "tags": [],
+        "recetas": [
+          5
+        ],
+        "desc": "1 tortilla de avena (60 g) como base\n3 cdas tomate triturado\n60 g mozzarella (o mozzarella vegana)\nChampiñones, pimiento y aceitunas (100 g)\nEnsalada con tomate cherry y 1 cdita de AOVE",
+        "short": "Pizza tortilla avena",
+        "note": "≤15 min. Receta abajo, con tres versiones. Nada pesado la víspera del partido.",
+        "libre": false
       }
-    ],
-    batchCooking: null
+    ]
   },
   {
-    short: "Sáb ★",
-    full: "Sábado",
-    sport: "🏆 Partido",
-    sportClass: "crossfit",
-    sportBanner: "Sábado · Partido con Torrent Cadete A · ~2.100 kcal · Máxima energía disponible",
-    suppl: "💧 Día de partido: bebe 500 ml al levantarte, y lleva la bebida isotónica casera.\n⚽ No tomar creatina justo antes del partido — tomarla el domingo en la recuperación.",
-    libre: true,
-    meals: [
+    "short": "Sáb ★",
+    "full": "Sábado",
+    "sport": "🏆 Partido",
+    "sportClass": "crossfit",
+    "sportBanner": "Torrent Cadete A. Consulta «Fin de semana de partidos» más abajo.",
+    "suppl": null,
+    "libre": true,
+    "meals": [
       {
-        type: "D",
-        time: "8:00–9:00",
-        name: "Smoothie bowl de avena con frutos rojos",
-        tags: [],
-        desc: "½ taza avena en copos (40 g)\n200 ml bebida de soja\n1 puñado frutos rojos congelados\n½ mango en trozos\n1 cdita semillas de chía\nGranola por encima (20 g)",
-        note: "Batir la avena con la bebida vegetal y los frutos rojos hasta obtener textura densa. Servir en bol y añadir granola y semillas. Desayuno energético y atractivo para el día del partido.\n⚠️ Hoy hay partido — intenta desayunar aunque sea algo pequeño. Si no entra nada, compensa bien en el snack pre-partido (tortitas de arroz + plátano)."
+        "type": "D",
+        "time": "8:00–9:00",
+        "name": "Smoothie bowl de avena con frutos rojos",
+        "tags": [],
+        "recetas": [
+          7
+        ],
+        "desc": "½ taza copos de avena (40 g)\n200 ml bebida de soja sin azúcar\n1 puñado de frutos rojos congelados + ½ mango\n1 cdita semillas de chía\n20 g granola por encima\n1 yogur de soja natural (125 g) para la base",
+        "short": "Smoothie bowl + fruta",
+        "note": "hoy hay partido: intenta desayunar algo, aunque sea pequeño. Si no entra, compensa con el snack previo. Receta abajo.",
+        "libre": false
       },
       {
-        type: "A",
-        time: "2–3 h antes del partido",
-        name: "Snack pre-partido ⚡",
-        tags: [],
-        desc: "2 tortitas de arroz\n1 plátano maduro\n250–350 ml agua o bebida isotónica casera",
-        note: "Carga rápida de glucógeno. Las tortitas de arroz + plátano son la combinación ideal pre-partido: digestión rapidísima, nada pesada en el estómago y glucosa disponible para el sprint inicial."
+        "type": "A",
+        "time": "2–3 h antes del partido",
+        "name": "Snack pre-partido",
+        "tags": [],
+        "desc": "2 tortitas de arroz\n1 plátano maduro\n250–350 ml de agua o bebida isotónica casera",
+        "short": "Snack pre-partido",
+        "note": "digestión rapidísima y glucosa disponible para el inicio. Nada de grasa ni fibra extra en estas horas.",
+        "libre": false
       },
       {
-        type: "C",
-        time: "Post-partido (2 h después)",
-        name: "Recuperación: pollo + patatas + ensalada",
-        tags: [],
-        desc: "1 filete grande pollo a la plancha (180–200 g)\n2 patatas medianas al horno\nEnsalada verde + tomate cherry + aceitunas\n1 cda AOVE\n1 pieza fruta (mandarina o pera)",
-        note: "Comida de recuperación. Pollo + patatas restauran glucógeno y proteína muscular. Comer dentro de las 2 h post-partido para maximizar la síntesis muscular."
+        "type": "C",
+        "time": "Post-partido (en las 2 h siguientes)",
+        "name": "Recuperación: pollo, patatas y ensalada",
+        "tags": [],
+        "desc": "Proteína: 200 g de pechuga de pollo a la plancha (o pescado blanco)\nCarbohidrato: 300 g de patata al horno o cocida (o arroz o pasta, lo que haya)\nEnsalada de lechuga, tomate cherry y aceitunas\n1 cdita de AOVE\n1 mandarina o 1 pera",
+        "short": "Pollo + patata + ensalada",
+        "note": "proteína + hidratos tras el partido para recuperar músculo y glucógeno. Aquí vale cualquier carbohidrato.",
+        "libre": false
       },
       {
-        type: "Me",
-        time: "17:00–17:30",
-        name: "Galletas de avena caseras + yogur soja",
-        tags: [],
-        desc: "3–4 galletas de avena caseras (ver receta)\n1 yogur de soja natural",
-        note: "Merienda de recuperación. Ver receta de Galletas de Avena. Se pueden preparar en batch el domingo anterior y guardar en tarro hermético toda la semana."
+        "type": "Me",
+        "time": "17:00–17:30",
+        "name": "Galletas de avena caseras + yogur de soja",
+        "tags": [],
+        "recetas": [
+          2
+        ],
+        "desc": "3 galletas de avena caseras (70 g)\n2 yogures de soja naturales (250 g)",
+        "short": "Galletas avena + yogur soja",
+        "note": "merienda de recuperación. Las galletas se hacen el domingo y duran en tarro toda la semana. Receta abajo.",
+        "libre": false
       },
       {
-        type: "Ce",
-        time: "21:00",
-        name: "🎉 Cena libre",
-        tags: [],
-        desc: "Sin restricciones — disfruta con familia o amigos",
-        libre: true,
-        note: "La cena del sábado es libre. Todo el día ha sido muy completo. ¡A disfrutar!"
+        "type": "Ce",
+        "time": "21:00",
+        "name": "Cena libre",
+        "tags": [],
+        "desc": "Sin restricciones: disfruta con familia o amigos",
+        "short": "Libre",
+        "note": "la cena del sábado es libre: forma parte del plan y de la adherencia.",
+        "libre": true
       }
-    ],
-    batchCooking: null
+    ]
   },
   {
-    short: "Dom",
-    full: "Domingo",
-    sport: "😴 Descanso activo",
-    sportClass: "rest",
-    sportBanner: "Domingo · Recuperación completa · ~1.900 kcal · ~95 g proteína · Preparar la semana",
-    suppl: "⚽ Creatina: 5 g hoy (mantenimiento en día de descanso — dosis diaria constante es lo que funciona).\n🍳 Buen momento para preparar las lentejas del lunes y el estofado del viernes.",
-    libre: false,
-    meals: [
+    "short": "Dom",
+    "full": "Domingo",
+    "sport": "😴 Descanso activo",
+    "sportClass": "rest",
+    "sportBanner": "Recuperación completa. Otro día para un guiso de legumbres sin molestar al campo.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
       {
-        type: "D",
-        time: "9:00–10:00",
-        name: "Pan integral + crema de cacahuete + plátano",
-        tags: [],
-        desc: "2 rebanadas pan integral masa madre\n1–2 cditas crema de cacahuete 100%\n1 plátano en rodajas encima\n1 cdita canela\n1 vaso bebida vegetal",
-        note: "Desayuno tranquilo del domingo. La crema de cacahuete sobre pan integral + plátano es uno de los desayunos más completos que existen: grasa saludable + HC + potasio. Sin hummus (aversión).\n⚠️ Si de buena mañana no entra nada, no pasa nada — puedes saltarte el desayuno y pasar directamente a la comida."
+        "type": "D",
+        "time": "9:00–10:00",
+        "name": "Tortitas de avena y plátano",
+        "tags": [],
+        "recetas": [
+          1
+        ],
+        "desc": "Tortitas: 1 plátano maduro + 4 cdas de avena (35 g) + 3 cdas de bebida de soja\n1 yogur de soja natural (125 g)\n1 cdita miel + 1 kiwi para servir\n1 cdita AOVE para la sartén",
+        "short": "Tortitas avena + plátano + fruta",
+        "note": "si de buena mañana no entra nada, no pasa nada: ese día vale con una pieza de fruta y un vaso de agua, y sigues con el almuerzo. domingo sin prisa, para esas tortitas que da gusto hacer. Receta abajo.",
+        "libre": false
       },
       {
-        type: "C",
-        time: "14:00–14:30",
-        name: "Potaje de alubias con puerro y zanahoria 🥘",
-        tags: [],
-        desc: "1 bote alubias blancas o pintas cocidas\n1 puerro en rodajas\n2 zanahorias en dados\n1 tomate maduro triturado\n1 diente ajo + laurel + pimentón\nCaldo vegetal\n1 cda AOVE",
-        note: "GUISO LARGO: poner todo en cazuela con el caldo vegetal y dejar 25–30 min a fuego lento. El domingo es el día ideal para guisos de otoño reconfortantes. Hacer abundante — el resto es tupper del lunes. Sin remolacha (aversión)."
+        "type": "C",
+        "time": "14:00–14:30",
+        "name": "Potaje de garbanzos con espinacas y calabaza",
+        "tags": [],
+        "recetas": [
+          8
+        ],
+        "desc": "90 g garbanzos secos en crudo (≈ 225 g cocidos) · remojados la noche anterior\n150 g espinacas + 150 g calabaza\n1 patata mediana (150 g) + ½ cebolla\n3 cdas tomate triturado + ajo + comino + pimentón\n1 cda AOVE",
+        "short": "Potaje garbanzos + verduras",
+        "note": "guiso de domingo, sin entreno que moleste. Hazlo abundante: sobra para otra comida. Receta abajo.",
+        "libre": false
       },
       {
-        type: "Me",
-        time: "17:00–17:30",
-        name: "Bowl de frutas de otoño + frutos secos",
-        tags: [],
-        desc: "2–3 frutas cortadas: kiwi, pera, manzana, uva, mandarina...\n1 puñadito frutos secos\n1 cdita miel opcional",
-        note: "Merienda variada del domingo — aprovechar para comer la máxima variedad de fruta de otoño. La variedad de colores = variedad de antioxidantes."
+        "type": "Me",
+        "time": "17:00–17:30",
+        "name": "Yogur griego ligero con miel, fruta y frutos secos",
+        "tags": [],
+        "desc": "1 yogur griego ligero (170 g)\n1 cdita miel\nFruta cortada: 1 mandarina + 1 kiwi + unas uvas\n1 puñadito de frutos secos (15 g)",
+        "short": "Yogur griego + fruta + frutos secos",
+        "note": "merienda de domingo: variedad de colores = variedad de antioxidantes.",
+        "libre": false
       },
       {
-        type: "Ce",
-        time: "21:00–21:30",
-        name: "Sopa de fideos con verduras + tostada integral",
-        tags: [],
-        desc: "1 taza fideos o estrellitas en caldo vegetal (500 ml)\nZanahoria + puerro + judías verdes + perejil\n1 cda AOVE\n1–2 rebanadas pan integral tostado",
-        note: "Cena reconfortante de domingo de otoño. La sopa se hace en 15 min y reconforta. Preparar overnight oats para el desayuno del lunes antes de ir a dormir."
+        "type": "Ce",
+        "time": "21:00–21:30",
+        "name": "Sopa de fideos con verduras + tostada",
+        "tags": [],
+        "desc": "50 g fideos o estrellitas en crudo en 500 ml de caldo vegetal\nZanahoria, puerro y judías verdes (200 g)\n2 rebanadas de pan integral tostado (60 g)\n80 g de pechuga de pollo desmenuzada en la sopa (o 100 g de tofu firme fresco, refrigerado y no de bote)\n1 cdita de AOVE",
+        "short": "Sopa fideos + tostada",
+        "note": "cena reconfortante de 15 min. Deja los overnight oats del lunes preparados antes de ir a dormir.",
+        "libre": false
       }
-    ],
-    batchCooking: {
-      title: "🍳 Prep del domingo (opcional pero muy recomendado)",
-      items: [
-        "Cocer lentejas para el lunes (o abrir bote — ambas opciones válidas)",
-        "Preparar estofado de tofu para el viernes: marinar el tofu el domingo y guisar el jueves noche",
-        "Preparar overnight oats para el desayuno del lunes",
-        "Cocer una tanda de arroz integral para la semana (dura 5 días en nevera)",
-        "Lavar y cortar verduras para los salteados y wraps de la semana"
-      ],
-      note: "30–45 min de prep = semana sin estrés. Solo si tienes tiempo y ganas — el plan funciona igual sin esto."
-    }
+    ]
   }
 ];
 
 const shopCategories = [
   {
-    label: "🫘 Proteínas",
-    cls: "cat-prot",
-    items: [
-      { name: "Lentejas cocidas (bote)", qty: "2–3 botes" },
-      { name: "Garbanzos cocidos (bote)", qty: "2 botes" },
-      { name: "Alubias blancas cocidas (bote)", qty: "2 botes" },
-      { name: "Tofu firme fresco (refrigerado — no de bote)", qty: "400–500 g" },
-      { name: "Pechuga de pollo", qty: "500–600 g" },
-      { name: "Atún al natural (latas)", qty: "3–4 latas" },
-      { name: "Merluza o filete pescado blanco", qty: "2 raciones" },
-      { name: "Yogur de soja natural", qty: "7–8 unidades" },
-      { name: "Fiambre de pavo >90%", qty: "200 g" },
-      { name: "Jamón cocido", qty: "150 g" },
-      { name: "Queso fresco batido", qty: "150 g" }
+    "label": "🫘 Proteínas",
+    "cls": "cat-prot",
+    "items": [
+      {
+        "name": "Lentejas secas (o 1 bote de cocidas)",
+        "qty": "100 g"
+      },
+      {
+        "name": "Garbanzos secos (o 1 bote de cocidos)",
+        "qty": "100 g"
+      },
+      {
+        "name": "Alubias blancas secas (o 1 bote de cocidas)",
+        "qty": "100 g"
+      },
+      {
+        "name": "Tofu firme fresco (refrigerado — no de bote), si eliges la opción",
+        "qty": "250 g (opcional)"
+      },
+      {
+        "name": "Pechuga de pollo",
+        "qty": "850 g"
+      },
+      {
+        "name": "Pescado blanco fresco (lubina, dorada, bacalao, gallo…)",
+        "qty": "1–2 raciones (180 g c/u)"
+      },
+      {
+        "name": "Atún al natural",
+        "qty": "2 latas"
+      },
+      {
+        "name": "Claras de huevo (brik) o huevos",
+        "qty": "165 g (≈ 5 claras)"
+      },
+      {
+        "name": "Yogur de soja natural sin azúcar",
+        "qty": "8 unidades"
+      },
+      {
+        "name": "Yogur griego ligero (desnatado)",
+        "qty": "3 unidades"
+      },
+      {
+        "name": "Queso fresco batido",
+        "qty": "150 g"
+      },
+      {
+        "name": "Pavo cocido >90% carne",
+        "qty": "50 g"
+      },
+      {
+        "name": "Jamón cocido >90% carne",
+        "qty": "50 g"
+      }
     ]
   },
   {
-    label: "🌾 Carbohidratos",
-    cls: "cat-carb",
-    items: [
-      { name: "Avena en copos finos", qty: "500 g" },
-      { name: "Pan integral masa madre (barra o tostadas)", qty: "1 de cada" },
-      { name: "Tortillas integrales o de avena", qty: "1 paquete" },
-      { name: "Pasta integral", qty: "400 g" },
-      { name: "Arroz integral", qty: "500 g" },
-      { name: "Arroz blanco (acompañamiento del miércoles)", qty: "100 g" },
-      { name: "Fideos o estrellitas (sopa)", qty: "200 g" },
-      { name: "Patatas medianas", qty: "6–8 unidades" },
-      { name: "Granola sin azúcares añadidos", qty: "300 g" },
-      { name: "Tortitas de arroz", qty: "2 paquetes" },
-      { name: "Mermelada sin azúcar añadido", qty: "1 bote pequeño" },
-      { name: "Plátanos maduros", qty: "5–6 unidades" },
-      { name: "Kiwis", qty: "4–5 unidades" },
-      { name: "Peras", qty: "4–5 unidades" },
-      { name: "Manzanas", qty: "4–5 unidades" },
-      { name: "Mandarinas", qty: "8–10 unidades" },
-      { name: "Uvas (racimo)", qty: "300–400 g" },
-      { name: "Granada", qty: "1–2 unidades" },
-      { name: "Caqui", qty: "2 unidades" },
-      { name: "Frutos rojos congelados (smoothie bowl)", qty: "300 g" }
+    "label": "🌾 Carbohidratos",
+    "cls": "cat-carb",
+    "items": [
+      {
+        "name": "Avena en copos",
+        "qty": "250 g"
+      },
+      {
+        "name": "Pan integral (masa madre o de semillas 100% integral)",
+        "qty": "1 barra"
+      },
+      {
+        "name": "Tortillas integrales o de avena",
+        "qty": "1 paquete"
+      },
+      {
+        "name": "Pasta blanca",
+        "qty": "100 g"
+      },
+      {
+        "name": "Arroz blanco",
+        "qty": "250 g"
+      },
+      {
+        "name": "Arroz integral",
+        "qty": "50 g"
+      },
+      {
+        "name": "Fideos o estrellitas (sopa)",
+        "qty": "1 paquete pequeño"
+      },
+      {
+        "name": "Patatas medianas",
+        "qty": "4–5 unidades"
+      },
+      {
+        "name": "Boniato",
+        "qty": "1 mediano"
+      },
+      {
+        "name": "Granola sin azúcares añadidos",
+        "qty": "1 bolsa pequeña"
+      },
+      {
+        "name": "Tortitas de arroz o de maíz",
+        "qty": "2 paquetes"
+      },
+      {
+        "name": "Mermelada sin azúcar añadido",
+        "qty": "1 bote"
+      },
+      {
+        "name": "Dátiles",
+        "qty": "100 g"
+      },
+      {
+        "name": "Plátanos maduros",
+        "qty": "7 unidades"
+      },
+      {
+        "name": "Kiwis",
+        "qty": "7 unidades"
+      },
+      {
+        "name": "Mandarinas",
+        "qty": "9–10 unidades"
+      },
+      {
+        "name": "Peras",
+        "qty": "3 unidades"
+      },
+      {
+        "name": "Manzana",
+        "qty": "1 unidad"
+      },
+      {
+        "name": "Uvas",
+        "qty": "200 g"
+      },
+      {
+        "name": "Frutos rojos congelados y mango",
+        "qty": "100 g de cada"
+      },
+      {
+        "name": "Otra fruta de temporada (caqui, granada…)",
+        "qty": "Al gusto"
+      }
     ]
   },
   {
-    label: "🥑 Grasas",
-    cls: "cat-fat",
-    items: [
-      { name: "Aceite de oliva virgen extra (AOVE)", qty: "1 botella" },
-      { name: "Aguacates", qty: "2–3 unidades" },
-      { name: "Crema de cacahuete 100% (sin azúcar)", qty: "1 bote" },
-      { name: "Mix de frutos secos (nueces, almendras, avellanas)", qty: "300 g" },
-      { name: "Mix de semillas (chía, lino, girasol)", qty: "200 g" },
-      { name: "Aceitunas negras en rodajas", qty: "1 lata pequeña" }
+    "label": "🥑 Grasas",
+    "cls": "cat-fat",
+    "items": [
+      {
+        "name": "Aceite de oliva virgen extra (AOVE)",
+        "qty": "1 botella"
+      },
+      {
+        "name": "Aguacate",
+        "qty": "1–2 unidades"
+      },
+      {
+        "name": "Crema de cacahuete 100% (sin azúcar)",
+        "qty": "1 bote"
+      },
+      {
+        "name": "Frutos secos (nueces, almendras)",
+        "qty": "100 g"
+      },
+      {
+        "name": "Semillas (chía, lino)",
+        "qty": "1 bolsa pequeña"
+      },
+      {
+        "name": "Aceitunas",
+        "qty": "1 lata pequeña"
+      }
     ]
   },
   {
-    label: "🧄 Extras y verduras",
-    cls: "cat-extra",
-    items: [
-      { name: "Bebida vegetal de soja o avena", qty: "2–3 litros" },
-      { name: "Tomate triturado o salsa de tomate", qty: "3–4 bricks" },
-      { name: "Caldo vegetal", qty: "2 briks" },
-      { name: "Espinacas frescas", qty: "200 g" },
-      { name: "Brócoli", qty: "1 cabeza" },
-      { name: "Pimientos (rojo y verde)", qty: "3–4 unidades" },
-      { name: "Cebolla blanca y morada", qty: "4–5 unidades" },
-      { name: "Tomates maduros + cherry", qty: "1 kg + 250 g" },
-      { name: "Zanahoria", qty: "4–5 unidades" },
-      { name: "Puerro", qty: "2–3 unidades" },
-      { name: "Calabaza (crema en bote o entera)", qty: "1 bote o ½ pieza" },
-      { name: "Champiñones", qty: "200 g" },
-      { name: "Mozzarella o mozzarella vegana (pizza)", qty: "200 g" },
-      { name: "Miel", qty: "1 bote pequeño" },
-      { name: "Comino, pimentón ahumado, laurel, canela", qty: "Especias" },
-      { name: "Orégano, cúrcuma, pimienta negra", qty: "Especias" },
-      { name: "Soja (salsa para marinar tofu)", qty: "1 botella pequeña" },
-      { name: "Vinagre de módena o jerez", qty: "1 botella" },
-      { name: "Cacao puro en polvo", qty: "1 bote" },
-      { name: "Salsa BBQ (pizza veggie, opcional)", qty: "1 bote pequeño" }
+    "label": "🧄 Extras",
+    "cls": "cat-extra",
+    "items": [
+      {
+        "name": "Bebida de soja sin azúcar",
+        "qty": "1 litro"
+      },
+      {
+        "name": "Tomate triturado o salsa de tomate",
+        "qty": "1 brik"
+      },
+      {
+        "name": "Caldo vegetal",
+        "qty": "1–2 bricks"
+      },
+      {
+        "name": "Cebolla",
+        "qty": "4 unidades"
+      },
+      {
+        "name": "Calabacín y berenjena",
+        "qty": "2 + 1 unidades"
+      },
+      {
+        "name": "Pimientos (rojo y verde)",
+        "qty": "3 unidades"
+      },
+      {
+        "name": "Brócoli",
+        "qty": "1 pieza pequeña"
+      },
+      {
+        "name": "Zanahorias",
+        "qty": "4 unidades"
+      },
+      {
+        "name": "Espinacas frescas",
+        "qty": "300 g"
+      },
+      {
+        "name": "Champiñones",
+        "qty": "150 g"
+      },
+      {
+        "name": "Calabaza",
+        "qty": "500 g (o 1 bote de crema)"
+      },
+      {
+        "name": "Puerro y judías verdes",
+        "qty": "2 + 100 g"
+      },
+      {
+        "name": "Tomate maduro y tomate cherry",
+        "qty": "400 g + 250 g"
+      },
+      {
+        "name": "Pepino, lechuga o mezclum",
+        "qty": "1 + 1 bolsa"
+      },
+      {
+        "name": "Mozzarella (o vegana)",
+        "qty": "125 g"
+      },
+      {
+        "name": "Salsa de soja (para marinar el tofu)",
+        "qty": "1 botella pequeña"
+      },
+      {
+        "name": "Miel",
+        "qty": "1 bote pequeño"
+      },
+      {
+        "name": "Comino, pimentón ahumado, laurel, canela, orégano, cúrcuma y pimienta",
+        "qty": "Especias"
+      },
+      {
+        "name": "Vinagre y limón",
+        "qty": "1 + 1"
+      }
     ]
   }
 ];
 
 const recetas = [
   {
-    emoji: "🌙",
-    nombre: "Overnight Oats",
-    tiempo: "⏱ 5 min + reposo nocturno",
-    raciones: "🍽 1 persona",
-    utensilios: "🥣 Tarro hermético",
-    ingredientes: [
+    "emoji": "🌙",
+    "nombre": "Overnight Oats",
+    "corto": "Overnight oats",
+    "tiempo": "⏱ 5 min + reposo nocturno",
+    "raciones": "🍽 1 persona",
+    "utensilios": "🥣 Tarro hermético",
+    "ingredientes": [
       "½ taza copos de avena (40 g)",
-      "250 ml bebida vegetal (avena, soja o almendra)",
+      "200–250 ml bebida de soja sin azúcar",
       "1 yogur de soja natural (125 g)",
-      "1 cda semillas (chía, lino...)",
-      "1 cda miel o mermelada",
-      "Fruta al gusto (plátano, frutos rojos, kiwi...)"
+      "1 cda semillas (chía, lino…)",
+      "1 cdita miel o mermelada",
+      "Fruta al gusto (kiwi, plátano, frutos rojos…)"
     ],
-    pasos: [
+    "pasos": [
       "En un tarro o recipiente hermético, mezcla la avena, la bebida vegetal, el yogur y las semillas.",
       "Añade la miel o mermelada y mezcla bien.",
-      "Incorpora la fruta al gusto (encima o mezclada).",
+      "Incorpora la fruta (encima o mezclada).",
       "Tapa y deja reposar en la nevera toda la noche.",
       "Por la mañana, remueve y disfruta frío o ligeramente templado."
     ],
-    tip: "💡 Varía el sabor cada día: añade canela y plátano, o cacao puro y frutos rojos. Se conserva 2–3 días en nevera."
+    "tip": "💡 Varía el sabor cada día: canela y plátano, o kiwi y chía. Se conserva 2–3 días en la nevera."
   },
   {
-    emoji: "🥞",
-    nombre: "Tortitas de Avena y Plátano (sin huevo)",
-    tiempo: "⏱ 15 min",
-    raciones: "🍽 1 persona (4–5 tortitas)",
-    utensilios: "🍳 Sartén antiadherente",
-    ingredientes: [
+    "emoji": "🥞",
+    "nombre": "Tortitas de Avena y Plátano",
+    "corto": "Tortitas de avena",
+    "tiempo": "⏱ 15 min",
+    "raciones": "🍽 1 persona (4–5 tortitas)",
+    "utensilios": "🍳 Sartén antiadherente",
+    "ingredientes": [
       "1 plátano maduro (100–120 g)",
       "4 cdas avena en copos finos (35 g)",
-      "3–4 cdas bebida vegetal de soja (para ligar la masa)",
+      "3–4 cdas bebida de soja (para ligar)",
       "Canela al gusto",
-      "Miel + fruta de temporada o unas gotas de chocolate negro 70% (para servir)"
+      "Miel + fruta de temporada para servir"
     ],
-    pasos: [
-      "Tritura el plátano con un tenedor hasta obtener puré fino.",
-      "Añade la avena, la canela y la bebida vegetal. Mezcla bien hasta obtener una masa espesa (añade más bebida vegetal si queda demasiado densa).",
-      "Deja reposar la masa 2–3 min para que la avena absorba el líquido.",
+    "pasos": [
+      "Aplasta el plátano con un tenedor hasta obtener un puré fino.",
+      "Añade la avena, la canela y la bebida vegetal. Mezcla hasta tener una masa espesa.",
+      "Deja reposar 2–3 minutos para que la avena absorba el líquido.",
       "Calienta una sartén antiadherente a fuego medio con unas gotas de AOVE.",
-      "Vierte pequeñas porciones de masa formando discos de unos 8 cm.",
-      "Cocina 2–3 min por lado a fuego medio-bajo hasta que estén doradas y firmes.",
-      "Sirve con miel, fruta de otoño o unas gotas de chocolate negro."
+      "Vierte porciones pequeñas formando discos de unos 8 cm.",
+      "Cocina 2–3 minutos por lado a fuego medio-bajo hasta que estén doradas.",
+      "Sirve con miel y fruta de temporada."
     ],
-    tip: "💡 Sin huevo, el plátano es el agente ligante. Cuanto más maduro (manchado), más dulce y esponjosa queda la masa. Se pueden preparar la noche anterior y calentar 1 min en microondas."
+    "tip": "💡 El plátano hace de ligante: cuanto más maduro, más dulce y esponjosa queda la masa. Puedes dejarla preparada la noche anterior."
   },
   {
-    emoji: "🍪",
-    nombre: "Galletas de Avena Caseras",
-    tiempo: "⏱ 20 min (10 min horno)",
-    raciones: "🍽 6–8 galletas",
-    utensilios: "🔥 Horno + bandeja",
-    ingredientes: [
+    "emoji": "🍪",
+    "nombre": "Galletas de Avena Caseras",
+    "corto": "Galletas de avena",
+    "tiempo": "⏱ 20 min (10 min de horno)",
+    "raciones": "🍽 6–8 galletas",
+    "utensilios": "🔥 Horno + bandeja",
+    "ingredientes": [
       "1 plátano maduro (100–120 g)",
       "1 taza copos de avena (80 g)",
-      "1 cda mantequilla de cacahuete (100% cacahuete)",
+      "1 cda crema de cacahuete 100%",
       "Canela al gusto",
       "Opcional: pepitas de chocolate negro, nueces, semillas"
     ],
-    pasos: [
+    "pasos": [
       "Precalienta el horno a 180 °C.",
-      "Machaca el plátano con un tenedor en un bol.",
-      "Añade la avena, la mantequilla de cacahuete y la canela. Mezcla bien.",
+      "Machaca el plátano en un bol.",
+      "Añade la avena, la crema de cacahuete y la canela. Mezcla bien.",
       "Si quieres, incorpora pepitas de chocolate o frutos secos.",
-      "Forma bolitas y aplánalas sobre papel de horno en la bandeja.",
+      "Forma bolitas y aplánalas sobre papel de horno.",
       "Hornea 10–12 minutos hasta que estén doradas.",
       "Deja enfriar antes de comer: se endurecen al enfriarse."
     ],
-    tip: "💡 Perfectas para llevar al instituto o al partido. Se conservan 3–4 días en tarro hermético."
+    "tip": "💡 Perfectas para llevar al instituto o al partido. Se conservan 3–4 días en tarro hermético."
   },
   {
-    emoji: "🌯",
-    nombre: "Fajitas de Pollo",
-    tiempo: "⏱ 20 min",
-    raciones: "🍽 1–2 personas",
-    utensilios: "🍳 Sartén o wok",
-    ingredientes: [
-      "1 pechuga de pollo fileteada",
-      "½ pimiento rojo en tiras",
-      "½ pimiento verde en tiras",
+    "emoji": "🌯",
+    "nombre": "Fajitas de Pollo",
+    "corto": "Fajitas de pollo",
+    "tiempo": "⏱ 20 min",
+    "raciones": "🍽 1 persona",
+    "utensilios": "🍳 Sartén o wok",
+    "ingredientes": [
+      "130 g pechuga de pollo fileteada (o tofu firme fresco (refrigerado, no de bote) marinado)",
+      "½ pimiento rojo + ½ pimiento verde en tiras",
       "½ cebolla en juliana",
       "2 tortillas integrales o de avena",
-      "1 aguacate en dados o 1 yogur de soja",
-      "1 cdita pimentón ahumado",
-      "1 cdita comino molido",
-      "Sal, AOVE"
+      "¼ de aguacate en dados (40 g) o 1 yogur de soja natural",
+      "1 cdita pimentón ahumado + 1 cdita comino",
+      "Sal y AOVE"
     ],
-    pasos: [
-      "Filetea el pollo y marina con pimentón, comino y sal 5–10 min.",
-      "Calienta la sartén con AOVE a fuego medio-alto y cocina el pollo 5–6 min hasta dorar.",
-      "Reserva el pollo y en la misma sartén saltea cebolla y pimientos 4–5 min.",
-      "Calienta las tortillas en la sartén o microondas 30 segundos.",
-      "Monta las fajitas: pollo + pimientos + cebolla + aguacate.",
+    "pasos": [
+      "Marina el pollo con pimentón, comino y sal 5–10 minutos.",
+      "Calienta la sartén con un poco de AOVE a fuego medio-alto y dora el pollo 5–6 minutos.",
+      "Reserva el pollo y, en la misma sartén, saltea la cebolla y los pimientos 4–5 minutos.",
+      "Calienta las tortillas 30 segundos en la sartén o el microondas.",
+      "Monta las fajitas: pollo, verduras y aguacate.",
       "Dobla y sirve caliente."
     ],
-    tip: "💡 Para más jugosidad, añade unas gotas de zumo de lima. Se puede sustituir el aguacate por yogur de soja natural que hace de 'crema agria' vegetal."
+    "tip": "💡 El yogur de soja natural hace de «crema agria» vegetal. Haz el doble de relleno y tendrás tupper para otro día."
   },
   {
-    emoji: "🥘",
-    nombre: "Lentejas Guisadas con Verduras",
-    tiempo: "⏱ 25–30 min (o 5 min si usas bote)",
-    raciones: "🍽 2–3 raciones",
-    utensilios: "🍳 Cazuela",
-    ingredientes: [
-      "400 g lentejas cocidas (bote) o 200 g lentejas secas (cocidas antes)",
-      "1 zanahoria en dados pequeños",
-      "½ cebolla picada",
-      "1 diente de ajo",
-      "1 tomate maduro triturado o ½ brik tomate",
-      "1 cdita comino molido",
-      "1 cdita pimentón ahumado",
-      "Caldo vegetal (250 ml si usas secas)",
-      "1 cda AOVE + sal"
+    "emoji": "🥘",
+    "nombre": "Lentejas Guisadas con Verduras",
+    "corto": "Lentejas guisadas",
+    "tiempo": "⏱ 30 min (+ remojo de la noche)",
+    "raciones": "🍽 2–3 raciones (80 g de lentejas secas por ración)",
+    "utensilios": "🍳 Cazuela",
+    "ingredientes": [
+      "240 g lentejas secas en crudo (≈ 600 g cocidas)",
+      "2 zanahorias en dados pequeños",
+      "1 cebolla picada",
+      "1 calabacín en dados",
+      "2 dientes de ajo",
+      "6–8 cdas tomate triturado",
+      "1 cdita comino + 1 cdita pimentón ahumado",
+      "Caldo vegetal o agua",
+      "2–3 cdas AOVE y sal",
+      "Opcional: 1 patata o arroz integral para acompañar"
     ],
-    pasos: [
-      "Calienta AOVE en cazuela y sofríe cebolla y ajo a fuego medio 3–4 min hasta que se transparente.",
-      "Añade la zanahoria en dados y rehoga 2–3 min más.",
-      "Incorpora el tomate triturado, el comino y el pimentón. Cocina 2 min removiendo.",
-      "Si usas lentejas de bote, añádelas escurridas + 100 ml agua. Cocina 5–8 min a fuego suave.",
-      "Si usas lentejas secas ya cocidas, añádelas con el caldo y cuece 15–20 min.",
-      "Rectifica de sal. Servir con un chorro de AOVE y pan integral."
+    "pasos": [
+      "La noche anterior, pon las lentejas en remojo con agua fría (8–12 h). Tira el agua y acláralas.",
+      "Sofríe la cebolla y el ajo con AOVE 3–4 minutos a fuego medio.",
+      "Añade la zanahoria y el calabacín y rehoga 2–3 minutos.",
+      "Incorpora el tomate, el comino y el pimentón. Cocina 2 minutos removiendo.",
+      "Añade las lentejas y cubre con caldo. Cuece a fuego suave 20–25 minutos, hasta que estén tiernas.",
+      "Rectifica de sal y sirve con un chorro de AOVE."
     ],
-    tip: "💡 GUISO: preparar el domingo en batch o la noche anterior. Aguantan 4–5 días en nevera. Calentar 3 min en microondas. Cuanto más reposan, más sabor tienen."
+    "tip": "💡 Si usas bote, escurre y aclara 200 g de lentejas cocidas por ración y cuece solo 8 minutos con las verduras. El remojo nocturno mejora la digestibilidad. Aguantan 4–5 días en la nevera."
   },
   {
-    emoji: "🍕",
-    nombre: "Pizza Rápida con Base de Tortilla de Avena (3 versiones)",
-    tiempo: "⏱ 10–15 min",
-    raciones: "🍽 1 pizza",
-    utensilios: "🔥 Horno o air fryer",
-    ingredientes: [
+    "emoji": "🍕",
+    "nombre": "Pizza Rápida con Base de Tortilla de Avena (3 versiones)",
+    "corto": "Pizza de tortilla de avena",
+    "tiempo": "⏱ 10–15 min",
+    "raciones": "🍽 1 pizza",
+    "utensilios": "🔥 Horno o air fryer",
+    "ingredientes": [
       "1 tortilla de avena (comprada o casera)",
-      "— VERSIÓN CLÁSICA: 2–3 cdas tomate triturado · 60 g mozzarella · aceitunas · albahaca fresca · AOVE",
+      "— VERSIÓN CLÁSICA: 3 cdas tomate triturado · 60 g mozzarella · champiñones · pimiento · aceitunas · albahaca · AOVE",
       "— VERSIÓN PESTO: 2 cdas pesto · champiñones laminados · rúcula · piñones · AOVE",
-      "— VERSIÓN VEGGIE BBQ: 2 cdas salsa BBQ · 50–70 g tofu firme marinado · pimiento · cebolla roja · maíz"
+      "— VERSIÓN VEGGIE BBQ: 2 cdas salsa BBQ · 50–70 g tofu firme fresco (refrigerado, no de bote) marinado · pimiento · cebolla roja · maíz"
     ],
-    pasos: [
-      "Precalienta el horno o air fryer a 200 °C.",
+    "pasos": [
+      "Precalienta el horno o el air fryer a 200 °C.",
       "Extiende la base (tomate, pesto o BBQ) sobre la tortilla de avena.",
       "Coloca los ingredientes según la versión elegida.",
-      "Añade 1 cdita de AOVE, sal y orégano (en versión clásica).",
-      "Hornea 6–8 min hasta que el queso funda (clásica) o los bordes doren.",
-      "Añade ingredientes frescos al sacar (albahaca, rúcula, piñones)."
+      "Añade una cdita de AOVE, sal y orégano.",
+      "Hornea 6–8 minutos hasta que el queso funda o los bordes doren.",
+      "Añade los ingredientes frescos al sacarla (albahaca, rúcula, piñones)."
     ],
-    tip: "💡 La versión pesto es la más rápida. Para la BBQ veggie, marinar el tofu con soja y pimentón 10 min antes da muchísimo más sabor."
+    "tip": "💡 La versión pesto es la más rápida. En la BBQ veggie, marina el tofu con soja y pimentón 10 minutos antes."
   },
   {
-    emoji: "🎃",
-    nombre: "Crema de Calabaza Reconfortante",
-    tiempo: "⏱ 15 min (con bote) · 30 min (calabaza fresca)",
-    raciones: "🍽 2 raciones",
-    utensilios: "🥣 Olla + batidora (o bote de crema)",
-    ingredientes: [
-      "400 g calabaza pelada en dados (o 1 bote crema de calabaza)",
-      "1 puerro o cebolla en rodajas",
+    "emoji": "🎃",
+    "nombre": "Crema de Calabaza Reconfortante",
+    "corto": "Crema de calabaza",
+    "tiempo": "⏱ 15 min (con bote) · 30 min (calabaza fresca)",
+    "raciones": "🍽 2 raciones",
+    "utensilios": "🥣 Olla + batidora (o bote de crema)",
+    "ingredientes": [
+      "400 g calabaza pelada en dados (o 1 bote de crema de calabaza)",
+      "1 puerro en rodajas",
       "1 diente de ajo",
       "500 ml caldo vegetal",
       "1 cda AOVE",
-      "½ cdita cúrcuma",
-      "Pimienta negra molida",
+      "½ cdita cúrcuma + pimienta negra",
       "Sal al gusto"
     ],
-    pasos: [
-      "Si usas bote de crema: calienta directamente en un cazo con cúrcuma + pimienta. ¡Listo en 5 min!",
-      "Si haces casera: sofríe puerro y ajo con AOVE 3–4 min a fuego medio.",
-      "Añade la calabaza en dados y el caldo vegetal. Lleva a ebullición y cuece 15–20 min hasta que la calabaza esté blanda.",
-      "Tritura con batidora hasta obtener crema fina.",
-      "Añade cúrcuma y pimienta. Rectifica de sal.",
-      "Servir con un hilo de AOVE y pan integral tostado."
+    "pasos": [
+      "Si usas bote: caliéntalo en un cazo con la cúrcuma y la pimienta. Listo en 5 minutos.",
+      "Si la haces casera: sofríe el puerro y el ajo con AOVE 3–4 minutos.",
+      "Añade la calabaza y el caldo; cuece 15–20 minutos hasta que esté blanda.",
+      "Tritura hasta obtener una crema fina.",
+      "Añade la cúrcuma y la pimienta. Rectifica de sal.",
+      "Sirve con un hilo de AOVE y pan integral tostado."
     ],
-    tip: "💡 La pimienta negra potencia 20× la absorción de la curcumina de la cúrcuma. Baja en calorías y muy saciante. Ideal para cenar en otoño — reconfortante y antiinflamatoria."
+    "tip": "💡 La pimienta negra mejora mucho la absorción de la cúrcuma. Baja en calorías y muy saciante."
   },
   {
-    emoji: "🫐",
-    nombre: "Smoothie Bowl de Otoño",
-    tiempo: "⏱ 10 min",
-    raciones: "🍽 1 persona",
-    utensilios: "🥣 Batidora de vaso o procesadora",
-    ingredientes: [
-      "½ taza copos avena (40 g)",
-      "200 ml bebida de soja",
-      "1 puñado frutos rojos congelados",
+    "emoji": "🫐",
+    "nombre": "Smoothie Bowl de Otoño",
+    "corto": "Smoothie bowl",
+    "tiempo": "⏱ 10 min",
+    "raciones": "🍽 1 persona",
+    "utensilios": "🥣 Batidora de vaso",
+    "ingredientes": [
+      "½ taza copos de avena (40 g)",
+      "200 ml bebida de soja sin azúcar",
+      "1 yogur de soja natural (125 g)",
+      "1 puñado de frutos rojos congelados",
       "½ mango en trozos (congelado va mejor)",
       "1 cdita semillas de chía",
       "20 g granola (por encima)",
-      "Fruta de otoño para decorar: kiwi, uvas, mandarina..."
+      "Fruta de otoño para decorar"
     ],
-    pasos: [
-      "Pon en la batidora la avena, la bebida vegetal, los frutos rojos y el mango.",
-      "Tritura hasta obtener textura densa (añade menos líquido que un batido normal — debe quedar tipo helado suave).",
+    "pasos": [
+      "Pon en la batidora la avena, la bebida, el yogur, los frutos rojos y el mango.",
+      "Tritura hasta obtener una textura densa, tipo helado suave.",
       "Vierte en un bol.",
-      "Decora con granola, chía y la fruta de otoño que tengas a mano.",
-      "Comer inmediatamente con cuchara."
+      "Decora con granola, chía y la fruta que tengas a mano.",
+      "Tómalo enseguida con cuchara."
     ],
-    tip: "💡 Cuanto más congelada la fruta, más cremoso el resultado. Si queda demasiado espeso, añade un poco más de bebida vegetal. El día del partido es el momento ideal para este desayuno: energético y atractivo."
+    "tip": "💡 Cuanto más congelada esté la fruta, más cremoso queda. Si queda muy espeso, añade un poco más de bebida."
+  },
+  {
+    "emoji": "🥘",
+    "nombre": "Potaje de Garbanzos con Espinacas y Calabaza",
+    "corto": "Potaje de garbanzos",
+    "tiempo": "⏱ 35 min (+ remojo de la noche)",
+    "raciones": "🍽 2–3 raciones (90 g de garbanzos secos por ración)",
+    "utensilios": "🍳 Cazuela",
+    "ingredientes": [
+      "270 g garbanzos secos en crudo (≈ 675 g cocidos)",
+      "450 g espinacas frescas",
+      "450 g calabaza en dados",
+      "3 patatas medianas",
+      "1 cebolla + 2 dientes de ajo",
+      "6–8 cdas tomate triturado",
+      "1 cdita comino + 1 cdita pimentón + 1 hoja de laurel",
+      "Caldo vegetal o agua",
+      "2–3 cdas AOVE y sal"
+    ],
+    "pasos": [
+      "La noche anterior, pon los garbanzos en remojo con agua fría (8–12 h). Tira el agua y acláralos.",
+      "Cuécelos en olla con agua nueva y el laurel hasta que estén tiernos (unos 25 min en olla rápida; 1 h en cazuela).",
+      "En otra cazuela, sofríe la cebolla y el ajo con AOVE. Añade el tomate, el comino y el pimentón.",
+      "Incorpora la calabaza y la patata en dados con un poco de caldo y cuece 15 minutos.",
+      "Añade los garbanzos escurridos y las espinacas; cuece 5 minutos más.",
+      "Rectifica de sal y deja reposar unos minutos antes de servir."
+    ],
+    "tip": "💡 Con bote, 225 g de garbanzos cocidos por ración y cuece solo las verduras. El remojo mejora la digestibilidad. Hazlo abundante: sobra para otra comida."
+  },
+  {
+    "emoji": "🍳",
+    "nombre": "Revuelto de Espinacas con Claras",
+    "corto": "Revuelto de espinacas",
+    "tiempo": "⏱ 10 min",
+    "raciones": "🍽 1 persona",
+    "utensilios": "🍳 Sartén antiadherente",
+    "ingredientes": [
+      "5 claras de huevo (o 1 huevo entero + 3 claras)",
+      "150 g espinacas frescas",
+      "80 g champiñones laminados",
+      "1 diente de ajo",
+      "1 cdita AOVE",
+      "Sal, pimienta y nuez moscada",
+      "Acompañar con 1 boniato asado (200 g) y 1 rebanada de pan integral"
+    ],
+    "pasos": [
+      "Pincha el boniato y ásalo en horno a 200 °C unos 35–40 minutos (o 6–8 en microondas).",
+      "Saltea el ajo y los champiñones con AOVE 3 minutos.",
+      "Añade las espinacas y cocina hasta que reduzcan.",
+      "Vierte las claras ligeramente batidas y remueve a fuego medio 1–2 minutos.",
+      "Sazona y sirve con el boniato y el pan."
+    ],
+    "tip": "💡 Mejor solo claras; el huevo entero, de vez en cuando. Sin cocinar de más: queda más jugoso."
+  },
+  {
+    "emoji": "🥘",
+    "nombre": "Estofado de Tofu con Pimiento y Arroz (opción)",
+    "corto": "Estofado de tofu (opción)",
+    "tiempo": "⏱ 25 min (+ marinado)",
+    "raciones": "🍽 1 ración",
+    "utensilios": "🍳 Cazuela",
+    "ingredientes": [
+      "MARINADO: 250 g tofu firme fresco (refrigerado, no de bote) en dados",
+      "MARINADO: 2 cdas de salsa de soja",
+      "MARINADO: 1 diente de ajo picado",
+      "MARINADO: 1 cdita pimentón ahumado",
+      "ESTOFADO: 1 pimiento y 1 cebolla en tiras",
+      "ESTOFADO: ½ berenjena en dados",
+      "ESTOFADO: 80 g arroz blanco en crudo (≈ 210 g cocido)",
+      "ESTOFADO: caldo vegetal, comino, laurel y 1 cdita de AOVE",
+      "OPCIÓN ANIMAL: 180 g de pechuga de pollo o pescado blanco con el mismo marinado"
+    ],
+    "pasos": [
+      "Marinado: mezcla el tofu con la soja, el ajo y el pimentón. Déjalo reposar mínimo 30 minutos (mejor toda la noche en la nevera).",
+      "Estofado: sofríe la cebolla, el pimiento y la berenjena con el AOVE 5 minutos.",
+      "Añade el tofu marinado con su líquido, el comino, el laurel y un poco de caldo. Cuece 10–15 minutos.",
+      "Cuece el arroz blanco aparte.",
+      "Sirve el estofado sobre el arroz."
+    ],
+    "tip": "💡 Hazlo el jueves por la noche: al día siguiente está mejor. Se calienta 3 minutos en el microondas."
   }
 ];
-
+ 
 function badgeClass(type, libre) {
   if (libre) return "badge-libre";
   const map = { D:"badge-d", A:"badge-a", Me:"badge-me", C:"badge-c", Ce:"badge-ce" };
@@ -1338,9 +1471,9 @@ let current = 0;
 
 function render() {
   const d = days[current];
-  let html = `<div style="font-size:18px;font-weight:500;color:#111;margin-bottom:8px">${d.full}</div>`;
+  let html = `<div style="font-size:18px;font-weight:500;color:var(--g900);margin-bottom:8px">${d.full}</div>`;
   html += `<div class="pn-sport-banner ${d.sportClass}">${d.sport} — ${d.sportBanner}</div>`;
-  if (d.libre) html += `<div class="pn-libre-banner">La cena de este día está reservada como comida libre (10%). El resto del día mantiene la base nutricional habitual.</div>`;
+  if (d.libre) html += `<div class="pn-libre-banner">La cena de este día está reservada como comida libre. El resto del día sigue el plan habitual.</div>`;
   if (d.suppl) html += `<div class="pn-supp-banner">` + d.suppl.replace(/\n/g,"<br>") + `</div>`;
   if (d.batchCooking) {
     const bc = d.batchCooking;
@@ -1354,10 +1487,9 @@ function render() {
     let tagsHtml = "";
     if (m.tags && m.tags.includes("extra")) tagsHtml += `<span class="pn-extra-tag">🥡 Hacer cantidad extra</span> `;
     if (m.tags && m.tags.includes("batch")) tagsHtml += `<span class="pn-batch-tag">♻️ Usar del batch cooking</span> `;
+    if (m.recetas && m.recetas.length) m.recetas.forEach(i => { tagsHtml += `<a href="#recetasList" class="pn-receta-tag" onclick="verReceta(${i});return false;">📖 Receta abajo: ${recetas[i].corto}</a> `; });
     const rawParts = m.desc.split(/\n/).map(s => s.trim()).filter(s => s.length > 0);
-    let ingsHtml = rawParts.map(part => part.startsWith("## ")
-      ? `<span class="pn-ing-head">${part.slice(3)}</span>`
-      : `<span class="pn-ing">${part}</span>`).join("");
+    let ingsHtml = rawParts.map(part => `<span class="pn-ing">${part}</span>`).join("");
     html += `
       <div class="pn-card">
         <div class="pn-meal-header">
@@ -1387,6 +1519,50 @@ function buildTabs() {
       render();
     };
     container.appendChild(btn);
+  });
+}
+
+function buildSummary() {
+  const allRows = [
+    { type:"D", bg:"#f9fcf5" },
+    { type:"A", bg:"#f0f9f6" },
+    { type:"C", bg:"#f3fdf8" },
+    { type:"Me", bg:"#f5f3ff" },
+    { type:"Ce", bg:"#fdf8ff" }
+  ];
+  // Solo se muestran las filas de las comidas que el cliente tiene en algún día
+  const rows = allRows.filter(r => days.some(d => d.meals.some(m => m.type === r.type)));
+  const tbody = document.getElementById("summaryBody");
+  let html = "";
+  rows.forEach(row => {
+    html += `<tr>`;
+    html += `<td style="background:#f7f7f7;padding:8px 6px;border-right:2px solid #e0e0e0;border-bottom:1px solid #eee;text-align:center;vertical-align:middle;"><span class="pn-badge badge-${row.type.toLowerCase()}" style="display:inline-block;">${row.type}</span></td>`;
+    days.forEach(d => {
+      const meal = d.meals.find(m => m.type === row.type);
+      let cellHtml, cellBg = row.bg;
+      if (!meal) {
+        cellHtml = `<span style="color:#aaa;font-style:italic;">—</span>`;
+      } else if (meal.libre) {
+        cellHtml = `Libre`;
+        cellBg = "#fbeaf0";
+      } else {
+        cellHtml = meal.short || meal.name;
+      }
+      const styleLibre = meal && meal.libre ? "color:#72243E;font-style:italic;" : "color:#333;";
+      html += `<td style="background:${cellBg};padding:8px 10px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:center;${styleLibre}line-height:1.4;">${cellHtml}</td>`;
+    });
+    html += `</tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+function buildLegends() {
+  const names = { D:"Desayuno", A:"Almuerzo", C:"Comida", Me:"Merienda", Ce:"Cena" };
+  const present = Object.keys(names).filter(t => days.some(d => d.meals.some(m => m.type === t)));
+  const items = present.map(t => `<span class="pn-legend-item"><span class="pn-badge badge-${t.toLowerCase()}">${t}</span> ${names[t]}</span>`).join("");
+  [["tableLegend", "Leyenda:"], ["dayLegend", "Comidas:"]].forEach(([id, label]) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = `<span style="font-size:12px;color:var(--g400);margin-right:4px;">${label}</span>` + items;
   });
 }
 
@@ -1449,16 +1625,26 @@ function buildRecetas() {
   });
 }
 
+function verReceta(i) {
+  const cards = document.querySelectorAll(".pn-receta");
+  if (!cards[i]) return;
+  cards[i].classList.add("open");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  cards[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+
 function toggleReceta(i) {
-  document.querySelectorAll(".pn-receta")[i].classList.toggle("open");
+  const cards = document.querySelectorAll(".pn-receta");
+  cards[i].classList.toggle("open");
 }
 
 buildTabs();
 render();
+buildSummary();
+buildLegends();
 buildShopTabs();
 renderShop();
 buildRecetas();
 </script>
-
 </body>
 </html>
